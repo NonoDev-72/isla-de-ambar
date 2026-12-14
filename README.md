@@ -13,6 +13,15 @@ Para jugar desde otros aparatos de la misma red wifi: `http://IP-DE-ESTE-ORDENAD
     npm run dev     # desarrollo, con recarga en caliente en http://localhost:5173
     npm test        # reglas, bots y servidor
 
+## Desplegar en Dokploy
+
+1. Crea una **Application** y conéctala a este repositorio, rama `main`.
+2. En **Build Type** elige `Dockerfile` (ruta `Dockerfile`, contexto `.`).
+3. En **Domains** añade tu dominio con puerto del contenedor `8787` y HTTPS con Let's Encrypt. Los WebSockets (`/ws`) funcionan sin configuración extra.
+4. Pulsa **Deploy**.
+
+No necesita variables de entorno, volúmenes ni base de datos. Usa **una sola réplica**: las salas viven en la memoria del proceso, y cada despliegue las reinicia.
+
 ## Modos
 
 - **En este dispositivo**: personas y bots (normal o fácil). Con varias personas se tapa la mano al cambiar de turno. La partida se guarda sola en el navegador.
