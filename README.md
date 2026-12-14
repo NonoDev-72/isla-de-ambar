@@ -1,0 +1,73 @@
+# Isla de Ámbar
+
+Juego de mesa 3D para navegador, de 2 a 4 personas. Diseño, reglas, nombres y arte propios.
+Los nombres de terrenos y los colores son provisionales.
+
+## Arrancar
+
+    npm install     # solo la primera vez
+    npm run play    # compila y sirve el juego en http://localhost:8787
+
+Para jugar desde otros aparatos de la misma red wifi: `http://IP-DE-ESTE-ORDENADOR:8787`.
+
+    npm run dev     # desarrollo, con recarga en caliente en http://localhost:5173
+    npm test        # reglas, bots y servidor
+
+## Modos
+
+- **En este dispositivo**: personas y bots (normal o fácil). Con varias personas se tapa la mano al cambiar de turno. La partida se guarda sola en el navegador.
+- **Online**: salas con código y enlace, chat y tiempo por decisión. Si alguien se desconecta más de 20 s, un bot le cubre hasta que vuelva.
+
+## Modalidades
+
+- **Clásica**: versión esencial, sin ámbar, ofrendas, sobornos ni retoque de dados. El desierto no produce. 10 puntos por defecto. El faro cuesta 2 arcilla, 1 grano y 1 mineral; la expedición, 1 lana y 1 grano.
+- **Isla de Ámbar**: reglas completas, 12 puntos por defecto.
+- **Mareas y Corsarios**: modo naval con reglas y construcciones propias, 15 puntos por defecto.
+
+### Mareas y Corsarios en breve
+
+Cada construcción ocupa una casilla entera y produce cuando el dado claro saca su número (1 a 6). El dado ámbar es el viento: 1-2 mueve a los corsarios, 3-4 baja la marea y 5-6 la sube. La marea decide si los barcos avanzan 2, 3 o 4 casillas.
+
+| Construcción | Coste | Efecto |
+|---|---|---|
+| Refugio | 1 madera, 1 arcilla, 1 lana | 1 punto, recoge 1 |
+| Hacienda | 1 arcilla, 2 grano | 2 puntos, recoge 2 |
+| Lonja | 1 madera, 1 grano, 1 lana | 2 puntos, banco a 2:1, en la costa |
+| Astillero | 2 madera, 1 mineral | 2 puntos, barcos +1 casilla, en la costa |
+| Atalaya | 1 arcilla, 2 mineral | 2 puntos, protege alrededor y +1 al abordar |
+| Balandra | 2 madera, 1 lana | Barco: explora, entrega y aborda |
+
+Hacienda, lonja, astillero y atalaya sustituyen a un refugio. Entregar un encargo en un puerto da 2 puntos y vencer a un corsario, 1 punto y su botín.
+
+## Ayuda en la partida
+
+Panel de guía con lo que toca, signo `?` en cada acción, pista con una jugada propuesta y explicación de cada casilla, recurso y jugador al pulsarlos. La bombilla oculta los textos de la guía.
+
+## Reglas de Isla de Ámbar en breve
+
+Gana quien llegue a los puntos elegidos (8, 10, 12 o 15) en su turno.
+
+| Elemento | Coste | Efecto |
+|---|---|---|
+| Camino | 1 madera, 1 lana | Conecta |
+| Poblado | 1 madera, 2 arcilla, 1 grano | 1 punto, produce 1 |
+| Villa | 1 lana, 1 grano, 2 mineral | 2 puntos, produce 2 |
+| Faro | 2 arcilla, 1 mineral, 1 ámbar | 2 puntos, solo en costa; banco 3:1 y protege sus casillas |
+| Expedición | 1 lana, 1 ámbar | Roba una carta |
+| Ofrenda | 2, 3 y 4 de ámbar | 1 punto cada una |
+
+- La isla es distinta en cada partida y rodea una laguna central.
+- Tras tirar se puede pagar 1 de ámbar para cambiar la suma en 1.
+- Con un 7, quien pase de 8 recursos baja a 6 y se mueve el Encapuchado. Se le puede sobornar con 1 de ámbar.
+- Gran Ruta (desde 6 caminos) y Guardia de la Isla (desde 3 Vigías) dan 2 puntos cada una.
+
+Las reglas completas están dentro del juego. Costes y cantidades se ajustan al principio de `shared/engine.js`.
+
+## Estructura
+
+- `shared/`: generador de islas, motor de reglas, bots y mesa. Lo usan navegador y servidor.
+- `shared/tides.js` y `tides-bot.js`: motor y bot de Mareas y Corsarios. `modes.js` elige el motor de cada modalidad.
+- `server/`: salas por WebSocket. Valida cada jugada y solo envía a cada persona lo que puede ver.
+- `client/`: interfaz y escena Three.js. `client/src/assets3d/` es el set 3D del proyecto; `pieces.js` añade faro, santuario y vetas de ámbar.
+
+Las salas online viven en memoria: si se reinicia el servidor, se pierden.
