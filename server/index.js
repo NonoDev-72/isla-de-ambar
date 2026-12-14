@@ -232,4 +232,6 @@ function decodeURIComponentSafe(s) { try { return decodeURIComponent(s); } catch
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT) || 8787, host = process.env.HOST || '0.0.0.0';
   createServer().server.listen(port, host, () => console.log(`Isla de Ámbar en http://localhost:${port}`));
+  // como PID 1 en un contenedor, Node no se cierra solo al recibir la señal
+  for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => process.exit(0));
 }
