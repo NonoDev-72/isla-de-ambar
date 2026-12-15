@@ -12,7 +12,7 @@ navegador ── acción ──▶ servidor ──▶ motor (shared/modes/*) ─
 
 ## Sincronización online
 
-El servidor es la única fuente de verdad y envía la vista completa de cada persona tras cada cambio. Como la conexión puede morir sin aviso (móvil bloqueado, cambio de pestaña), `client/src/net/client.js` manda un `ping` cada 10 s y reconecta si el servidor lleva 25 s callado. Al volver a la pestaña pide `sync`, y el servidor devuelve la sala y la partida actuales. `GameScreen.push` descarta estados repetidos o más antiguos que el que ya se ve.
+El servidor es la única fuente de verdad y envía la vista completa de cada persona tras cada cambio. Como la conexión puede morir sin aviso (móvil bloqueado, cambio de pestaña), `client/src/net/client.js` manda un `ping` cada 10 s y reconecta si el servidor lleva 25 s callado. Al volver a la pestaña pide `sync`, y el servidor devuelve la sala y la partida actuales. `Game.push` (`game/controller.ts`) descarta estados repetidos o más antiguos que el que ya se ve.
 
 ## shared/
 
@@ -31,7 +31,7 @@ Cada motor expone lo mismo: `createGame`, `applyAction`, `viewFor` y su bot (`bo
 
 ## server/
 
-`index.js` solo compone. `http.js` sirve `dist/` y `/salud`; `rooms.js` guarda las salas en memoria; `sockets.js` aplica límite de ritmo y latido; `messages/lobby.js` y `messages/seated.js` atienden cada tipo de mensaje; `errors.js` separa errores para el usuario de los internos.
+`index.ts` solo compone. `http.ts` sirve `dist/`, `/salud`, `/licencias` y las páginas de `legal.ts` (aviso legal y privacidad); `rooms.ts` guarda las salas en memoria; `sockets.ts` aplica límite de ritmo y latido; `messages/lobby.ts` y `messages/seated.ts` atienden cada tipo de mensaje; `errors.ts` separa errores para el usuario de los internos; `types.ts` define los mensajes y las salas.
 
 ## client/src/
 
