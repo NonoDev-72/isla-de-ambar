@@ -1,6 +1,6 @@
 // Iconos SVG en una cuadrícula de 24 px. Para añadir uno: su trazado en PATHS.
 
-export const PATHS = {
+export const PATHS: Record<string, string> = {
   wood: 'M12 1 5 10h3l-4 7h6v5h4v-5h6l-4-7h3z',
   clay: 'M3 5h8v6H3zM13 5h8v6h-8zM3 13h4v6H3zM9 13h8v6H9zM19 13h2v6h-2z',
   wool: 'M7 18v4h2v-4zM15 18v4h2v-4zM6 8a4 4 0 0 1 7-2 4 4 0 0 1 6 4 4 4 0 0 1-2 8H7A5 5 0 0 1 6 8z',
@@ -40,13 +40,7 @@ export const PATHS = {
   exit: 'M4 3h9v4h-2V5H6v14h5v-2h2v4H4zM15 7l6 5-6 5v-4H9v-2h6z',
 };
 
-export function icon(name, cls = '') {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('class', `icon ${cls}`);
-  svg.setAttribute('aria-hidden', 'true');
-  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  p.setAttribute('d', PATHS[name]); p.setAttribute('fill-rule', 'evenodd');
-  svg.append(p);
-  return svg;
+/** Icono SVG sobre una cuadrícula de 24 px. `size`: '', 'big' o 'huge' (ver base.css). */
+export function Icon({ name, size = '' }: { name: string; size?: string }) {
+  return <svg viewBox="0 0 24 24" className={`icon ${size}`} aria-hidden="true"><path d={PATHS[name]} fillRule="evenodd" /></svg>;
 }
