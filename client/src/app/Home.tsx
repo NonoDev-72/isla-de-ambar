@@ -18,6 +18,7 @@ export function home() {
 export function Home() {
   const saved = loadSavedLocal(), seat = Net.saved();
   return <>
+    <div className="home-main">
     <h1>Isla de <span>Ámbar</span></h1>
     <p className="lead">Funda poblados, comercia y gánate el favor de la laguna. De 2 a 4 personas.</p>
     <div className="stack">
@@ -28,6 +29,8 @@ export function Home() {
       <button className="ghost" onClick={() => showRules()}>Cómo se juega</button>
     </div>
     <LegalLinks />
+    </div>
+    <p className="copy">© 2026 NonoDev-72 · <a href="/licencias.txt" target="_blank" rel="noopener">Licencia MIT</a></p>
   </>;
 }
 
