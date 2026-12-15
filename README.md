@@ -91,3 +91,7 @@ Las reglas completas están dentro del juego. Costes y cantidades se ajustan al 
 Cómo encaja todo está en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Si quieres colaborar, empieza por [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Las salas online viven en memoria: si se reinicia el servidor, se pierden.
+
+## Licencia
+
+[MIT](LICENSE). Puedes usar, modificar y compartir el juego libremente.
