@@ -14,7 +14,7 @@ function tokenTexture(n) {
   const x = c.getContext('2d');
   x.fillStyle = '#f3e6c8'; x.fillRect(0, 0, 256, 256);
   const hot = n === 6 || n === 8;
-  x.fillStyle = hot ? '#b8321f' : '#2b2420';
+  x.fillStyle = hot ? '#a85a0c' : '#2b2420'; // 6 y 8, los más probables: en ámbar, el color propio del juego
   x.font = `700 ${n >= 10 ? 104 : 120}px Georgia, 'Times New Roman', serif`;
   x.textAlign = 'center'; x.textBaseline = 'middle';
   x.fillText(String(n), 128, 112);
