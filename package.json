@@ -17,7 +17,12 @@
   "devDependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.2.0",
     "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^5.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "three": "0.187.0",
     "typescript": "^7.0.2",
     "vite": "^7.0.0"

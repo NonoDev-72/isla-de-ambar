@@ -9,11 +9,12 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
+    "jsx": "react-jsx",
     "allowJs": true,
     "checkJs": false,
     "skipLibCheck": true,
     "noFallthroughCasesInSwitch": true,
     "types": ["node"]
   },
-  "include": ["shared", "server", "test"]
+  "include": ["shared", "server", "test", "client/src"]
 }
