@@ -1,0 +1,14 @@
+/* Pantallas de menú: inicio, ajustes de partida y sala. */
+/* ---------- menús ---------- */
+.menu{position:absolute;inset:0 auto 0 0;width:min(440px,100%);padding:max(28px,env(safe-area-inset-top)) 32px 28px;display:flex;flex-direction:column;justify-content:safe center;gap:16px;overflow:auto;background:var(--ink);pointer-events:auto}
+.menu h1{font-size:clamp(48px,13vw,68px);line-height:.9;font-weight:800;letter-spacing:-.035em}.menu h1 span{color:var(--amber);display:block}
+.lead{font-size:18px;color:var(--soft);max-width:32ch}
+.stack{display:grid;gap:10px;margin-top:8px}.stack button{min-height:52px;font-size:17px}
+.back{align-self:flex-start}
+.seats{display:grid;gap:8px}
+.seats li{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;min-height:60px;background:linear-gradient(90deg,var(--c) 8px,var(--ink2) 8px);border-radius:8px;overflow:hidden}
+.seats li.off{opacity:.6}.seats li b{flex:1;overflow-wrap:anywhere}.seats li span{color:var(--soft);font-size:14px}.seats select{width:136px;flex:none}
+.pick{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.pick legend,.menu label{padding:0;margin-bottom:6px;color:var(--soft);font-size:14px}
+.pick button{flex:1;padding:8px;white-space:nowrap}.pick button[aria-pressed=true]{background:var(--text);color:var(--ink);opacity:1}
+.modes{border:0;padding:0;margin:0;display:grid;gap:8px}.modes legend{padding:0;margin-bottom:6px;color:var(--soft);font-size:14px}.modes button{align-items:flex-start;gap:12px;justify-content:flex-start;text-align:left;padding:12px;background:var(--ink2);line-height:1.25}.modes small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:3px}.modes [aria-pressed=true]{box-shadow:0 0 0 3px var(--amber);opacity:1}.modes .icon{color:var(--amber)}
+.join div{display:flex;gap:8px;margin-top:6px}.menu label{margin-bottom:-10px}
