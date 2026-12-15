@@ -13,6 +13,23 @@ Necesitas Node 22.18 o superior.
 
 Antes de empezar lee [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): explica dónde vive cada cosa.
 
+## Por dónde empezar
+
+Si no sabes qué tocar, estas ideas encajan bien con una primera contribución:
+
+- Un bot más listo o con otra personalidad (`shared/modes/<modalidad>/bot/`).
+- Una carta de expedición nueva (`shared/modes/island/constants.ts` y `actions/cards.ts`).
+- Mejorar la pantalla en móvil (`client/src/styles/responsive.css`).
+- Un test de interfaz: hoy solo se prueba a mano.
+- Nuevos sonidos o animaciones (`client/src/audio/`, `client/src/styles/motion.css`).
+- Una modalidad nueva (guía en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)).
+
+Antes de empezar algo grande, abre un issue para comentarlo y evitar trabajo repetido.
+
+## Cómo avisar de un fallo
+
+Abre un issue con: qué hacías, qué esperabas, qué pasó, el navegador y si era una partida local u online. Si el fallo es de seguridad, sigue [SECURITY.md](SECURITY.md).
+
 ## Dónde tocar según lo que quieras hacer
 
 | Quiero... | Mira en... |
@@ -46,6 +63,10 @@ Antes de empezar lee [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): explica dónd
 - Cada archivo empieza con un comentario de una línea que dice para qué sirve.
 - El texto visible y los comentarios, en español.
 - Se respeta el estilo del entorno (comillas simples, punto y coma, sangría de 2 espacios; ver `.editorconfig`).
+
+## Conducta
+
+Al participar aceptas el [código de conducta](CODE_OF_CONDUCT.md).
 
 ## Commits y pull requests
 
