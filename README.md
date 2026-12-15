@@ -21,9 +21,10 @@ Hace falta Node 22.18 o superior: ejecuta los archivos `.ts` directamente, sin c
 1. Crea una **Application** y conéctala a este repositorio, rama `main`.
 2. En **Build Type** elige `Dockerfile` (ruta `Dockerfile`, contexto `.`).
 3. En **Domains** añade tu dominio con puerto del contenedor `8787` y HTTPS con Let's Encrypt. Los WebSockets (`/ws`) funcionan sin configuración extra.
-4. Pulsa **Deploy**.
+4. En **Environment** añade los datos del aviso legal (mira «Aspectos legales» más abajo).
+5. Pulsa **Deploy**.
 
-No necesita variables de entorno, volúmenes ni base de datos. Usa **una sola réplica**: las salas viven en la memoria del proceso, y cada despliegue las reinicia.
+No necesita volúmenes ni base de datos. Usa **una sola réplica**: las salas viven en la memoria del proceso, y cada despliegue las reinicia.
 
 ## Modos
 
@@ -93,6 +94,22 @@ Las reglas completas están dentro del juego. Costes y cantidades se ajustan en 
 Cómo encaja todo está en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Si quieres colaborar, empieza por [CONTRIBUTING.md](CONTRIBUTING.md). Para avisar de un fallo de seguridad, mira [SECURITY.md](SECURITY.md).
 
 Las salas online viven en memoria: si se reinicia el servidor, se pierden.
+
+## Aspectos legales
+
+El juego sirve tres páginas: `/aviso-legal` (LSSI), `/privacidad` (RGPD) y `/licencias.txt` (licencias propias y de terceros), enlazadas desde la pantalla de inicio. Los datos de quien publica se leen de variables de entorno para no dejarlos en el repositorio:
+
+| Variable | Qué poner |
+|---|---|
+| `LEGAL_TITULAR` | Nombre y apellidos o razón social |
+| `LEGAL_NIF` | NIF o CIF |
+| `LEGAL_DOMICILIO` | Dirección postal |
+| `LEGAL_EMAIL` | Correo de contacto y para ejercer derechos de privacidad |
+| `LEGAL_HOSTING` | Opcional: proveedor de alojamiento y país del servidor |
+
+Si falta alguna, la página lo marca como pendiente y el servidor avisa al arrancar. `licencias.txt` se genera en cada `npm run build` con `scripts/licenses.mjs`; si añades una dependencia que acabe en el navegador, añádela a su lista.
+
+El juego no usa cookies ni analítica, y las fuentes se sirven desde el propio servidor. Lo que guarda en el navegador (`localStorage`/`sessionStorage`) es solo lo necesario para funcionar, así que no hace falta banner de cookies. Si algún día añades analítica, publicidad o recursos de otros dominios, habrá que revisar la privacidad y pedir consentimiento.
 
 ## Licencia
 

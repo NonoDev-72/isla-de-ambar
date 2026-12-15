@@ -22,5 +22,6 @@ export function OnlineMenu({ code }: { code: string }) {
       </div>
     </form>
     {!code && <button className="primary" onClick={() => enter({ t: 'create' })}>Crear una sala nueva</button>}
+    <p className="note">Tu nombre y tus mensajes los ve el resto de la sala y no se guardan en el servidor. <a href="/privacidad" target="_blank" rel="noopener">Privacidad</a></p>
   </>;
 }

@@ -5,6 +5,7 @@
 .lead{font-size:18px;color:var(--soft);max-width:32ch}
 .stack{display:grid;gap:10px;margin-top:8px}.stack button{min-height:52px;font-size:17px}
 .back{align-self:flex-start}
+.legal{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:13px}.legal a,.note a{color:var(--soft)}
 .seats{display:grid;gap:8px}
 .seats li{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 20px;min-height:60px;background:linear-gradient(90deg,var(--c) 8px,var(--ink2) 8px);border-radius:8px;overflow:hidden}
 .seats li.off{opacity:.6}.seats li b{flex:1;overflow-wrap:anywhere}.seats li span{color:var(--soft);font-size:14px}.seats select{width:136px;flex:none}

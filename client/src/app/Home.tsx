@@ -27,5 +27,15 @@ export function Home() {
       <button onClick={() => go.onlineMenu()}>Jugar online</button>
       <button className="ghost" onClick={() => showRules()}>Cómo se juega</button>
     </div>
+    <LegalLinks />
   </>;
+}
+
+/** Enlaces al aviso legal, la privacidad y las licencias (los sirve el servidor). */
+export function LegalLinks() {
+  return <nav className="legal" aria-label="Información legal">
+    <a href="/aviso-legal" target="_blank" rel="noopener">Aviso legal</a>
+    <a href="/privacidad" target="_blank" rel="noopener">Privacidad</a>
+    <a href="/licencias.txt" target="_blank" rel="noopener">Licencias</a>
+  </nav>;
 }

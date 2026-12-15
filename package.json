@@ -23,7 +23,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "vite build",
+    "build": "node scripts/licenses.mjs && vite build",
     "start": "node server/index.ts",
     "play": "npm run build && npm start",
     "test": "node --test --test-force-exit --test-timeout=90000 test/*.test.ts",
