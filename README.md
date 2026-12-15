@@ -90,7 +90,7 @@ Las reglas completas están dentro del juego. Costes y cantidades se ajustan en 
       ui/ audio/ net/ styles/
     test/      reglas, bots y servidor
 
-Cómo encaja todo está en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Si quieres colaborar, empieza por [CONTRIBUTING.md](CONTRIBUTING.md).
+Cómo encaja todo está en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Si quieres colaborar, empieza por [CONTRIBUTING.md](CONTRIBUTING.md). Para avisar de un fallo de seguridad, mira [SECURITY.md](SECURITY.md).
 
 Las salas online viven en memoria: si se reinicia el servidor, se pierden.
 
