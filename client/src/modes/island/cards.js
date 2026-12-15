@@ -1,8 +1,8 @@
 // Cartas de expedición: la fila junto a la mano y la ficha de cada carta.
 import { h, icon } from '../../ui/index.js';
-import { currentPlayer } from '../../../../shared/core/turn.js';
-import { CARDS, PIECES } from '../../../../shared/modes/island/constants.js';
-import { count, targets } from '../../../../shared/modes/island/queries.js';
+import { currentPlayer } from '../../../../shared/core/turn.ts';
+import { CARDS, PIECES } from '../../../../shared/modes/island/constants.ts';
+import { count, targets } from '../../../../shared/modes/island/queries.ts';
 import { pickResource } from './dialogs.js';
 
 /** Fila de cartas de la mano, o null si no hay ninguna. */

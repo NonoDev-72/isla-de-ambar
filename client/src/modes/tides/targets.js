@@ -1,7 +1,7 @@
 // Qué casillas se pueden pulsar ahora y qué ocurre al pulsarlas.
-import { currentPlayer } from '../../../../shared/core/turn.js';
-import { targets } from '../../../../shared/modes/tides/queries.js';
-import { tileScore } from '../../../../shared/modes/tides/bot/index.js';
+import { currentPlayer } from '../../../../shared/core/turn.ts';
+import { targets } from '../../../../shared/modes/tides/queries.ts';
+import { tileScore } from '../../../../shared/modes/tides/bot/index.ts';
 import { COLORS } from '../../scene/colors.js';
 
 export function renderTargets(game) {

@@ -1,9 +1,9 @@
 // Qué toca ahora en el mar: ficha de ayuda, marea y texto del aviso de turno.
 import { h, icon } from '../../ui/index.js';
-import { currentPlayer } from '../../../../shared/core/turn.js';
-import { RES, RES_NAME } from '../../../../shared/core/resources.js';
-import { TIDES } from '../../../../shared/modes/tides/constants.js';
-import { shipRange } from '../../../../shared/modes/tides/queries.js';
+import { currentPlayer } from '../../../../shared/core/turn.ts';
+import { RES, RES_NAME } from '../../../../shared/core/resources.ts';
+import { TIDES } from '../../../../shared/modes/tides/constants.ts';
+import { shipRange } from '../../../../shared/modes/tides/queries.ts';
 import { showWinner } from '../../game/dialogs/winner.js';
 
 export function topic(game) {

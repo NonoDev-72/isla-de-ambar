@@ -1,7 +1,7 @@
 // Marcadores, ficha y desglose final de cada jugador de la isla.
 import { h, icon, plural } from '../../ui/index.js';
-import { count } from '../../../../shared/modes/island/queries.js';
-import { ROUTE_MIN } from '../../../../shared/modes/island/constants.js';
+import { count } from '../../../../shared/modes/island/queries.ts';
+import { ROUTE_MIN } from '../../../../shared/modes/island/constants.ts';
 
 export const stats = (game, p, i, v) => [
   h('span', { title: 'Cartas de expedición' }, icon('card'), String(p.cardCount)),

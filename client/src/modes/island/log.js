@@ -1,6 +1,6 @@
 // Cómo se narra cada suceso de la isla en la crónica.
 import { chip } from '../../ui/index.js';
-import { CARDS } from '../../../../shared/modes/island/constants.js';
+import { CARDS } from '../../../../shared/modes/island/constants.ts';
 
 export const logLines = (e, N) => ({
   build: () => [N(e.p), ` construye ${{ road: 'un camino', settlement: 'un poblado', city: 'una villa', lighthouse: 'un faro' }[e.type]}`],

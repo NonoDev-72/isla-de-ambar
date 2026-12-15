@@ -7,6 +7,9 @@
     npm install
     npm run dev     # http://localhost:5173, con recarga en caliente
     npm test        # reglas, bots y servidor (unos 20 s)
+    npm run typecheck   # tipos de shared/, server/ y test/
+
+Necesitas Node 22.18 o superior.
 
 Antes de empezar lee [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): explica dónde vive cada cosa.
 
@@ -27,11 +30,11 @@ Antes de empezar lee [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): explica dónd
 - `shared/` no puede importar nada de `client/` ni de `server/`, ni usar APIs del navegador.
 - Toda jugada nueva se valida en el motor con `must(...)`. El cliente nunca es de fiar.
 - Las vistas (`viewFor`) no pueden revelar manos ajenas ni nada oculto. Hay tests que lo vigilan.
-- El azar sale siempre de `core/random.js` con semilla, para que las partidas se puedan reproducir.
+- El azar sale siempre de `core/random.ts` con semilla, para que las partidas se puedan reproducir.
 
 ## Estilo
 
-- JavaScript con módulos ES, sin framework. Archivos cortos: una responsabilidad por archivo.
+- `shared/`, `server/` y `test/` están en TypeScript estricto; `client/` sigue en JavaScript con módulos ES, sin framework. Los imports relativos llevan la extensión `.ts`, y no se usan `enum`, `namespace` ni propiedades de parámetro (Node solo borra los tipos, no los transforma). Archivos cortos: una responsabilidad por archivo.
 - Cada archivo empieza con un comentario de una línea que dice para qué sirve.
 - El texto visible y los comentarios, en español.
 - Se respeta el estilo del entorno (comillas simples, punto y coma, sangría de 2 espacios; ver `.editorconfig`).
@@ -42,5 +45,5 @@ Antes de empezar lee [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): explica dónd
   Tipos: `feat`, `fix`, `perf`, `build`, `ci`, `docs`, `refactor`, `style`, `test`, `chore`.
   Título en imperativo, hasta 50 caracteres y sin punto final. Ejemplo: `fix(server): cierra el proceso al recibir señal`.
 - Una PR por tema. Explica qué cambia y cómo lo has probado.
-- Antes de abrirla: `npm test` y `npm run build` tienen que pasar.
+- Antes de abrirla: `npm run typecheck`, `npm test` y `npm run build` tienen que pasar.
 - Si tocas la interfaz o el 3D, prueba una partida local de cada modalidad y añade una captura.

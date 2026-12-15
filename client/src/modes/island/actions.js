@@ -1,8 +1,8 @@
 // Acciones de la mano en la isla: construir, comprar cartas, ofrendas, soborno y comerciar.
-import { getBoard } from '../../../../shared/modes/island/board.js';
-import { PIECES, PIECE_NAME, OFFERING_COST, costs } from '../../../../shared/modes/island/constants.js';
-import { count, targets } from '../../../../shared/modes/island/queries.js';
-import { total } from '../../../../shared/core/resources.js';
+import { getBoard } from '../../../../shared/modes/island/board.ts';
+import { PIECES, PIECE_NAME, OFFERING_COST, costs } from '../../../../shared/modes/island/constants.ts';
+import { count, targets } from '../../../../shared/modes/island/queries.ts';
+import { total } from '../../../../shared/core/resources.ts';
 import { showTrade } from '../../game/dialogs/trade.js';
 
 export function actions(game, action, free) {

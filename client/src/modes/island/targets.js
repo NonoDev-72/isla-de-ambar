@@ -1,8 +1,8 @@
 // Qué sitios del tablero se pueden pulsar ahora y qué ocurre al pulsarlos.
-import { currentPlayer } from '../../../../shared/core/turn.js';
-import { PIECES } from '../../../../shared/modes/island/constants.js';
-import { targets } from '../../../../shared/modes/island/queries.js';
-import { vertexScore } from '../../../../shared/modes/island/bot/index.js';
+import { currentPlayer } from '../../../../shared/core/turn.ts';
+import { PIECES } from '../../../../shared/modes/island/constants.ts';
+import { targets } from '../../../../shared/modes/island/queries.ts';
+import { vertexScore } from '../../../../shared/modes/island/bot/index.ts';
 import { COLORS } from '../../scene/colors.js';
 import { pickResource } from './dialogs.js';
 

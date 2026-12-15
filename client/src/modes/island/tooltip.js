@@ -1,9 +1,9 @@
 // Etiqueta sobre el tablero de la isla: qué es cada casilla, muelle o sitio elegible.
 import { h, chip, bagChips, plural, list } from '../../ui/index.js';
-import { RES_NAME, TERRAIN_RES } from '../../../../shared/core/resources.js';
-import { getBoard, PIPS } from '../../../../shared/modes/island/board.js';
-import { produces } from '../../../../shared/modes/island/constants.js';
-import { yieldFor } from '../../../../shared/modes/island/queries.js';
+import { RES_NAME, TERRAIN_RES } from '../../../../shared/core/resources.ts';
+import { getBoard, PIPS } from '../../../../shared/modes/island/board.ts';
+import { produces } from '../../../../shared/modes/island/constants.ts';
+import { yieldFor } from '../../../../shared/modes/island/queries.ts';
 import { TERRAIN_INFO } from '../../assets3d/index.js';
 
 const low = r => RES_NAME[r].toLowerCase();

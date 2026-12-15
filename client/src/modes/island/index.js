@@ -1,9 +1,9 @@
 // Modalidad «Isla de Ámbar».
 // Un objeto con todo lo que GameScreen necesita saber de ella (ver modes/README.md).
 import { dialog } from '../../ui/index.js';
-import { resOf, costs } from '../../../../shared/modes/island/constants.js';
-import { bankRate } from '../../../../shared/modes/island/queries.js';
-import { botAction } from '../../../../shared/modes/island/bot/index.js';
+import { resOf, costs } from '../../../../shared/modes/island/constants.ts';
+import { bankRate } from '../../../../shared/modes/island/queries.ts';
+import { botAction } from '../../../../shared/modes/island/bot/index.ts';
 import { HELP } from './help.js';
 import { showRules, costTable } from './rules.js';
 import { syncBoard, reap } from './board.js';

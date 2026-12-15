@@ -1,6 +1,6 @@
 // Panel de jugadores: puntos, estado y marcadores propios de cada modalidad.
 import { h, icon } from '../../ui/index.js';
-import { currentPlayer, waitingFor } from '../../../../shared/core/turn.js';
+import { currentPlayer, waitingFor } from '../../../../shared/core/turn.ts';
 
 export function renderPlayers(game) {
   const v = game.view, now = waitingFor(v);

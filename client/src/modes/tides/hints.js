@@ -1,8 +1,8 @@
 // Pistas del mar: qué jugada propone el bot y cómo se explica.
-import { RES_NAME } from '../../../../shared/core/resources.js';
-import { BUILD, ORDER_POINTS } from '../../../../shared/modes/tides/constants.js';
-import { NEAR } from '../../../../shared/modes/tides/chart.js';
-import { resAt, bankRate } from '../../../../shared/modes/tides/queries.js';
+import { RES_NAME } from '../../../../shared/core/resources.ts';
+import { BUILD, ORDER_POINTS } from '../../../../shared/modes/tides/constants.ts';
+import { NEAR } from '../../../../shared/modes/tides/chart.ts';
+import { resAt, bankRate } from '../../../../shared/modes/tides/queries.ts';
 import { EFFECT } from './text.js';
 
 const low = r => RES_NAME[r].toLowerCase();

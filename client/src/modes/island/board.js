@@ -1,6 +1,6 @@
 // Tablero de la isla: sincroniza la escena y anima la cosecha de cada tirada.
-import { getBoard } from '../../../../shared/modes/island/board.js';
-import { produces } from '../../../../shared/modes/island/constants.js';
+import { getBoard } from '../../../../shared/modes/island/board.ts';
+import { produces } from '../../../../shared/modes/island/constants.ts';
 import { flyResource, skipMotion } from '../../game/components/effects.js';
 
 export const syncBoard = (game, v) => game.scene.sync(v, game.colors);

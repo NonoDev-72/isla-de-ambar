@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import * as A from '../assets3d/index.js';
 import { amberVein, createPort, createMist, createBuoy, orderSign, createCorsair } from '../assets3d/index.js';
-import { seeded } from '../../../shared/core/random.js';
+import { seeded } from '../../../shared/core/random.ts';
 import { COLORS, RES_COLOR } from './colors.js';
 import { ease } from './constants.js';
 

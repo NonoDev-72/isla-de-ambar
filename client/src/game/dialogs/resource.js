@@ -1,6 +1,6 @@
 // Ficha de un recurso: para qué sirve y cómo conseguir más.
 import { h, list } from '../../ui/index.js';
-import { RES_NAME } from '../../../../shared/core/resources.js';
+import { RES_NAME } from '../../../../shared/core/resources.ts';
 import { resArt } from '../../ui/resource-art.js';
 
 export function showResource(game, r) {

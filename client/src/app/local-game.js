@@ -1,8 +1,8 @@
 // Partida en este dispositivo: la mesa vive en el navegador y se guarda sola.
 import { h, toast, dialog } from '../ui/index.js';
-import { Table } from '../../../shared/table.js';
-import { RuleError } from '../../../shared/core/errors.js';
-import { waitingFor } from '../../../shared/core/turn.js';
+import { Table } from '../../../shared/table.ts';
+import { RuleError } from '../../../shared/core/errors.ts';
+import { waitingFor } from '../../../shared/core/turn.ts';
 import { createGameScreen } from '../game/index.js';
 import { app, ctx, stopAll } from './context.js';
 import { go } from './router.js';

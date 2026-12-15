@@ -1,7 +1,7 @@
 // La mano: recursos, cartas y acciones. Las acciones concretas las aporta la modalidad.
 import { h } from '../../ui/index.js';
-import { RES_NAME } from '../../../../shared/core/resources.js';
-import { currentPlayer } from '../../../../shared/core/turn.js';
+import { RES_NAME } from '../../../../shared/core/resources.ts';
+import { currentPlayer } from '../../../../shared/core/turn.ts';
 import { resArt } from '../../ui/resource-art.js';
 import { showResource } from '../dialogs/resource.js';
 import { makeAction } from './action-card.js';

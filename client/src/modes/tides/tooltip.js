@@ -1,10 +1,10 @@
 // Etiqueta sobre el mapa: qué hay en cada casilla.
 import { h, chip, bagChips } from '../../ui/index.js';
-import { RES_NAME } from '../../../../shared/core/resources.js';
-import { currentPlayer } from '../../../../shared/core/turn.js';
-import { BUILD, TIDES, ORDER_POINTS } from '../../../../shared/modes/tides/constants.js';
-import { NEAR } from '../../../../shared/modes/tides/chart.js';
-import { resAt } from '../../../../shared/modes/tides/queries.js';
+import { RES_NAME } from '../../../../shared/core/resources.ts';
+import { currentPlayer } from '../../../../shared/core/turn.ts';
+import { BUILD, TIDES, ORDER_POINTS } from '../../../../shared/modes/tides/constants.ts';
+import { NEAR } from '../../../../shared/modes/tides/chart.ts';
+import { resAt } from '../../../../shared/modes/tides/queries.ts';
 import { TERRAIN_INFO } from '../../assets3d/index.js';
 import { EFFECT } from './text.js';
 

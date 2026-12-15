@@ -1,6 +1,6 @@
 // Textos de ayuda. `lead` aparece bajo el aviso de turno; `what`, `how` y `tip` en la ficha completa.
 
-import { ORDER_POINTS, BOARD_TARGET } from '../../../../shared/modes/tides/constants.js';
+import { ORDER_POINTS, BOARD_TARGET } from '../../../../shared/modes/tides/constants.ts';
 
 export const HELP = {
   setupRefuge: { title: 'Fundar un refugio inicial', icon: 'refuge', lead: 'Toca una casilla de tierra. Recogerás su recurso cuando salga su número.', what: 'Un refugio ocupa una casilla entera y da su recurso.', how: ['Señala una casilla para ver qué da.', 'Las estrellas marcan las más útiles.', 'Confirma para fundar.'], tip: 'Busca un recurso y un número distintos en cada refugio.' },

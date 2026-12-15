@@ -3,7 +3,7 @@
 // Lo que cambia de una modalidad a otra vive en un objeto «modalidad» (ver modes/README.md).
 import { h, dialog } from '../ui/index.js';
 import { play } from '../audio/sound.js';
-import { waitingFor } from '../../../shared/core/turn.js';
+import { waitingFor } from '../../../shared/core/turn.ts';
 import { renderToolbar } from './components/toolbar.js';
 import { buildChronicle, writeLog, addChatLine } from './components/chronicle.js';
 import { renderPlayers } from './components/players.js';

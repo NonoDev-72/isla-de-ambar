@@ -12,6 +12,9 @@ Para jugar desde otros aparatos de la misma red wifi: `http://IP-DE-ESTE-ORDENAD
 
     npm run dev     # desarrollo, con recarga en caliente en http://localhost:5173
     npm test        # reglas, bots y servidor
+    npm run typecheck   # comprueba los tipos de shared/, server/ y test/
+
+Hace falta Node 22.18 o superior: ejecuta los archivos `.ts` directamente, sin compilar el servidor.
 
 ## Desplegar en Dokploy
 
@@ -69,14 +72,14 @@ Gana quien llegue a los puntos elegidos (8, 10, 12 o 15) en su turno.
 - Con un 7 nadie descarta ni pierde nada: quien tiró mueve al Encapuchado, que bloquea una casilla, y cobra del banco 1 recurso de ese terreno. Se le puede sobornar con 1 de ámbar.
 - La Gran Ruta (desde 6 caminos seguidos) da 2 puntos.
 
-Las reglas completas están dentro del juego. Costes y cantidades se ajustan en `shared/modes/island/constants.js`.
+Las reglas completas están dentro del juego. Costes y cantidades se ajustan en `shared/modes/island/constants.ts`.
 
 ## Estructura
 
     shared/    reglas del juego; las usan navegador y servidor
       core/      piezas comunes: errores, recursos, azar, turnos, comercio, bots
       modes/     un motor por modalidad (island/, tides/) y el catálogo
-      table.js   la mesa: turnos, bots y vistas por jugador
+      table.ts   la mesa: turnos, bots y vistas por jugador
     server/    salas por WebSocket (http, rooms, sockets, messages/)
     client/src/
       app/       pantallas de menú y arranque de partidas

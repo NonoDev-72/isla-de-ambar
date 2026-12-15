@@ -1,6 +1,6 @@
 // Tarjeta de acción de la mano: clara si se puede usar ya, oscura si explica qué falta.
 import { h, icon, list } from '../../ui/index.js';
-import { RES, RES_NAME } from '../../../../shared/core/resources.js';
+import { RES, RES_NAME } from '../../../../shared/core/resources.ts';
 import { showHelp } from '../dialogs/help.js';
 
 const low = r => RES_NAME[r].toLowerCase();

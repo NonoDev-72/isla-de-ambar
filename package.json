@@ -6,14 +6,23 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "vite build",
-    "start": "node server/index.js",
+    "start": "node server/index.ts",
     "play": "npm run build && npm start",
-    "test": "node --test --test-force-exit --test-timeout=90000 test/*.test.js"
+    "test": "node --test --test-force-exit --test-timeout=90000 test/*.test.ts",
+    "typecheck": "tsc --noEmit"
   },
-  "dependencies": { "ws": "^8.18.0" },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
   "devDependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.2.0",
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
     "three": "0.187.0",
+    "typescript": "^7.0.2",
     "vite": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

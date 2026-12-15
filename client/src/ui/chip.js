@@ -1,6 +1,6 @@
 // Ficha de recurso con cantidad opcional.
 
-import { RES_NAME } from '../../../shared/core/resources.js';
+import { RES_NAME } from '../../../shared/core/resources.ts';
 import { h } from './h.js';
 import { icon } from './icons.js';
 

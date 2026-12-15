@@ -1,6 +1,6 @@
 // Selectores de modalidad y de puntos para ganar, comunes al menú local y a la sala online.
 import { h, icon } from '../ui/index.js';
-import { MODES } from '../../../shared/modes/catalog.js';
+import { MODES } from '../../../shared/modes/catalog.ts';
 
 export const modePicker = (value, set, disabled) => h('fieldset.modes', { disabled }, h('legend', 'Modalidad'), Object.entries(MODES).map(([k, m]) => h('button', { type: 'button', 'aria-pressed': String(k === value), onclick: () => set(k) }, icon({ amber: 'amber', tides: 'ship' }[k], 'big'), h('span', h('b', m.name), h('small', m.text)))));
 

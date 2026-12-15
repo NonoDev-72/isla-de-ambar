@@ -1,6 +1,6 @@
 // Ajustes de una partida en este dispositivo: quién juega, modalidad y puntos.
 import { h } from '../ui/index.js';
-import { MODES } from '../../../shared/modes/catalog.js';
+import { MODES } from '../../../shared/modes/catalog.ts';
 import { COLOR_NAMES, myName, keepName, screen, back } from './context.js';
 import { go } from './router.js';
 import { modePicker, targetPicker } from './pickers.js';

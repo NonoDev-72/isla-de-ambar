@@ -16,18 +16,18 @@ El servidor es la única fuente de verdad y envía la vista completa de cada per
 
 ## shared/
 
-Sin dependencias de navegador ni de Node. Es JS puro, determinista y con azar sembrado (`core/random.js`).
+Sin dependencias de navegador ni de Node. Es TypeScript puro, determinista y con azar sembrado (`core/random.ts`). Los tipos comunes están en `core/types.ts` y los de cada modalidad en `modes/<nombre>/types.ts`. Los bots reciben la *vista* de su asiento, no el estado completo, así que las consultas aceptan cualquiera de los dos (`IslandRead`, `TidesRead`).
 
 | Carpeta | Qué hay |
 |---|---|
 | `core/` | `errors` (`RuleError`, `must`), `resources`, `random`, `turn`, `log`, `actions` (despachador `makeApplyAction`), `trade` (comercio común), `bot-utils` |
-| `modes/catalog.js` | nombre, texto y puntos por defecto de cada modalidad |
-| `modes/index.js` | `rulesFor(mode)` devuelve el motor de una modalidad |
-| `modes/island/` | Isla de Ámbar: `board`, `constants`, `queries`, `economy`, `actions/`, `bot/`, `engine.js` (API pública) |
+| `modes/catalog.ts` | nombre, texto y puntos por defecto de cada modalidad |
+| `modes/index.ts` | `rulesFor(mode)` devuelve el motor de una modalidad |
+| `modes/island/` | Isla de Ámbar: `board`, `constants`, `queries`, `economy`, `actions/`, `bot/`, `engine.ts` (API pública) |
 | `modes/tides/` | Mareas y Corsarios, con la misma forma |
-| `table.js` | mesa: turnos, bots, temporizador y vistas |
+| `table.ts` | mesa: turnos, bots, temporizador y vistas |
 
-Cada motor expone lo mismo: `createGame`, `applyAction`, `viewFor` y su bot (`bot/index.js`).
+Cada motor expone lo mismo: `createGame`, `applyAction`, `viewFor` y su bot (`bot/index.ts`).
 
 ## server/
 
@@ -45,11 +45,11 @@ Cada motor expone lo mismo: `createGame`, `applyAction`, `viewFor` y su bot (`bo
 
 ## Añadir una modalidad
 
-1. **Reglas**: carpeta `shared/modes/<nombre>/` con un `engine.js` que exporte lo mismo que el de `island`. Puedes apoyarte en `core/`.
-2. **Catálogo**: añade la entrada en `shared/modes/catalog.js` y el motor en `shared/modes/index.js`.
+1. **Reglas**: carpeta `shared/modes/<nombre>/` con un `engine.ts` que exporte lo mismo que el de `island`. Puedes apoyarte en `core/`.
+2. **Catálogo**: añade la entrada en `shared/modes/catalog.ts` y el motor en `shared/modes/index.ts`.
 3. **Interfaz**: carpeta `client/src/modes/<nombre>/` con un `index.js` que exporte un objeto «variante».
 4. **Registro**: añádela en `client/src/modes/index.js`.
-5. **Tests**: copia el estilo de `test/tides.test.js` (partidas completas entre bots, la vista no filtra secretos).
+5. **Tests**: copia el estilo de `test/tides.test.ts` (partidas completas entre bots, la vista no filtra secretos).
 
 ### La variante
 
@@ -64,4 +64,4 @@ Cada motor expone lo mismo: `createGame`, `applyAction`, `viewFor` y su bot (`bo
 
 ## Comprobar que no se rompe nada
 
-`npm test` cubre reglas, bots y servidor. La interfaz y el 3D no tienen tests automáticos: prueba a mano una partida local de cada modalidad (con bots, para ir rápido) antes de abrir la PR.
+`npm run typecheck` revisa los tipos y `npm test` cubre reglas, bots y servidor. La interfaz y el 3D no tienen tests automáticos: prueba a mano una partida local de cada modalidad (con bots, para ir rápido) antes de abrir la PR.

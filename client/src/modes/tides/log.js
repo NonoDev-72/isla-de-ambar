@@ -1,5 +1,5 @@
 // Cómo se narra cada suceso del mar en la crónica.
-import { ORDER_POINTS, TIDES } from '../../../../shared/modes/tides/constants.js';
+import { ORDER_POINTS, TIDES } from '../../../../shared/modes/tides/constants.ts';
 
 export const logLines = (e, N) => {
   const art = { refuge: 'un refugio', farm: 'una hacienda', market: 'una lonja', shipyard: 'un astillero', watch: 'una atalaya', ship: 'una balandra' };

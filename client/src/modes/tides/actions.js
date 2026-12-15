@@ -1,7 +1,7 @@
 // Acciones de la mano en el mar: navegar, entregar, abordar, construir y comerciar.
-import { BUILD, UPGRADES, ORDER_POINTS } from '../../../../shared/modes/tides/constants.js';
-import { targets, pieces, boardings, deliveries } from '../../../../shared/modes/tides/queries.js';
-import { total } from '../../../../shared/core/resources.js';
+import { BUILD, UPGRADES, ORDER_POINTS } from '../../../../shared/modes/tides/constants.ts';
+import { targets, pieces, boardings, deliveries } from '../../../../shared/modes/tides/queries.ts';
+import { total } from '../../../../shared/core/resources.ts';
 import { showTrade } from '../../game/dialogs/trade.js';
 import { chooseDelivery, chooseFight } from './dialogs.js';
 

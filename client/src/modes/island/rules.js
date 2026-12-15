@@ -1,8 +1,8 @@
 // Reglas y tabla de costes de Isla de Ámbar.
 import { h, icon, bagChips, chip, dialog } from '../../ui/index.js';
-import { MODES } from '../../../../shared/modes/catalog.js';
-import { TERRAIN_RES } from '../../../../shared/core/resources.js';
-import { costs, CARDS, OFFERING_COST, PIECES, ROUTE_MIN } from '../../../../shared/modes/island/constants.js';
+import { MODES } from '../../../../shared/modes/catalog.ts';
+import { TERRAIN_RES } from '../../../../shared/core/resources.ts';
+import { costs, CARDS, OFFERING_COST, PIECES, ROUTE_MIN } from '../../../../shared/modes/island/constants.ts';
 import { TERRAIN_INFO } from '../../assets3d/index.js';
 
 const ROWS = [
