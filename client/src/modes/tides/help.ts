@@ -1,8 +1,9 @@
 // Textos de ayuda. `lead` aparece bajo el aviso de turno; `what`, `how` y `tip` en la ficha completa.
 
+import type { HelpEntry } from '../../types.ts';
 import { ORDER_POINTS, BOARD_TARGET } from '../../../../shared/modes/tides/constants.ts';
 
-export const HELP = {
+export const HELP: Record<string, HelpEntry> = {
   setupRefuge: { title: 'Fundar un refugio inicial', icon: 'refuge', lead: 'Toca una casilla de tierra. Recogerás su recurso cuando salga su número.', what: 'Un refugio ocupa una casilla entera y da su recurso.', how: ['Señala una casilla para ver qué da.', 'Las estrellas marcan las más útiles.', 'Confirma para fundar.'], tip: 'Busca un recurso y un número distintos en cada refugio.' },
   setupShip: { title: 'Botar tu primer barco', icon: 'ship', lead: 'Elige en qué casilla de mar empieza, junto a tu refugio.', what: 'Tu primer refugio trae una balandra gratis.', how: ['Toca una casilla de mar iluminada.'], tip: 'Si hay niebla al lado, la descubrirás al momento y ganarás un recurso.' },
   roll: { title: 'Tirar los dados', icon: 'dice', lead: 'El dado claro dice qué casillas producen. El ámbar, el viento, mueve la marea o a los corsarios.', what: 'Dado claro: producen todas las construcciones con ese número. Dado ámbar: con 1 o 2 navegan los corsarios, con 3 o 4 baja la marea y con 5 o 6 sube.', how: ['Pulsa Tirar los dados.', 'Si no recibes nada, podrás pescar 1 recurso.'], tip: 'Gasta antes de que salgan los corsarios: persiguen a quien más recursos lleva.' },

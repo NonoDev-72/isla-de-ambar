@@ -1,7 +1,10 @@
 // Textos de ayuda. `lead` aparece bajo el aviso de turno; `what`, `how` y `tip` en la ficha completa.
 
 // Textos de ayuda. `lead` aparece bajo el aviso de turno; `what`, `how` y `tip` en la ficha completa.
-export const HELP = {
+
+import type { HelpEntry } from '../../types.ts';
+
+export const HELP: Record<string, HelpEntry> = {
   setupSettlement: { title: 'Fundar un poblado inicial', icon: 'settlement', lead: 'Toca un círculo del tablero. Cada poblado recoge recursos de las casillas que lo rodean.',
     what: 'Tus dos primeros poblados son gratis y deciden qué recursos recibirás.',
     how: ['Pasa por encima de un círculo, o tócalo, para ver qué produce ese sitio.', 'Los círculos con estrella son los que más rinden.', 'Pulsa otra vez, o en Confirmar, para fundar.'],
