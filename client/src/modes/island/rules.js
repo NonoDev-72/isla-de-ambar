@@ -1,6 +1,9 @@
-import { h, icon, bagChips, chip, dialog } from './dom.js';
-import { costs, MODES, CARDS, OFFERING_COST, PIECES, ROUTE_MIN, GUARD_MIN, HAND_LIMIT, HAND_KEEP, TERRAIN_RES } from '../../shared/engine.js';
-import { TERRAIN_INFO } from './assets3d/assets.js';
+// Reglas y tabla de costes de la clásica y de Isla de Ámbar.
+import { h, icon, bagChips, chip, dialog } from '../../ui/index.js';
+import { MODES } from '../../../../shared/modes/catalog.js';
+import { TERRAIN_RES } from '../../../../shared/core/resources.js';
+import { costs, CARDS, OFFERING_COST, PIECES, ROUTE_MIN, GUARD_MIN, HAND_LIMIT, HAND_KEEP } from '../../../../shared/modes/island/constants.js';
+import { TERRAIN_INFO } from '../../assets3d/index.js';
 
 const ROWS = [
   ['road', 'Camino', 'Une tus poblados y abre paso'],
