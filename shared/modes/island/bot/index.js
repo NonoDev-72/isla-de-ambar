@@ -6,7 +6,7 @@ import { best, missing } from '../../../core/bot-utils.js';
 import { currentPlayer } from '../../../core/turn.js';
 import { getBoard, PIPS } from '../board.js';
 import { targets, score, yieldFor, nudges } from '../queries.js';
-import { VALUE, empty, worth, vertexScore } from './evaluate.js';
+import { worth, vertexScore } from './evaluate.js';
 import { goals } from './goals.js';
 import { raiderMove, playable, bankStep, offerFor, acceptTrade } from './moves.js';
 
@@ -27,19 +27,10 @@ export function botAction(s, p, level = 'normal') {
     }) };
   }
 
-  if (s.phase === 'discard') {
-    const hand = { ...me.hand }, give = empty(), keep = goals(s, p)[0]?.cost ?? {};
-    for (let i = 0; i < s.discards[p]; i++) {
-      const r = best(RES.filter(x => hand[x] > 0), x => hand[x] - (keep[x] ?? 0) * 3 - VALUE[x]);
-      hand[r]--; give[r]++;
-    }
-    return { type: 'discard', give };
-  }
-
   if (s.trade) {
     if (s.trade.from !== p) return { type: 'reply', id: s.trade.id, yes: acceptTrade(s, p) };
     const yes = Object.keys(s.trade.replies).map(Number).filter(i => s.trade.replies[i]);
-    return { type: 'closeTrade', with: best(yes, i => -score(s, i, { hidden: false })) };
+    return { type: 'closeTrade', with: best(yes, i => -score(s, i)) };
   }
   if (currentPlayer(s) !== p) return null;
 

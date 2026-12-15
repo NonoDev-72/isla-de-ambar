@@ -1,7 +1,7 @@
-// Gran Ruta y Guardia de la Isla.
+// Gran Ruta: el único título de la isla.
 
 import { say } from '../../core/log.js';
-import { ROUTE_MIN, GUARD_MIN } from './constants.js';
+import { ROUTE_MIN } from './constants.js';
 import { routeLength } from './queries.js';
 
 export function updateTitles(s) {
@@ -13,9 +13,4 @@ export function updateTitles(s) {
     if (now !== s.route && now !== null) say(s, 'route', { p: now, n: best });
     s.route = now;
   }
-  s.players.forEach((pl, p) => {
-    if (pl.lookouts >= GUARD_MIN && p !== s.guard && (s.guard === null || pl.lookouts > s.players[s.guard].lookouts)) {
-      s.guard = p; say(s, 'guard', { p, n: pl.lookouts });
-    }
-  });
 }

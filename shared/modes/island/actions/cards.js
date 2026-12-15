@@ -20,15 +20,15 @@ export const cardActions = {
     say(s, 'buyCard', { p });
   },
 
-  playCard(s, p, a, rand) {
+  playCard(s, p, a) {
     inMain(s);
     must(!s.turn.played, 'Solo puedes jugar una carta por turno.');
-    const i = s.players[p].cards.findIndex(c => c.type === a.card && c.type !== 'relic' && c.turn < s.turn.n);
+    const i = s.players[p].cards.findIndex(c => c.type === a.card && c.turn < s.turn.n);
     must(i >= 0, 'No puedes jugar esa carta este turno.');
     s.players[p].cards.splice(i, 1);
     s.turn.played = true;
     say(s, 'playCard', { p, card: a.card });
-    if (a.card === 'lookout') { s.players[p].lookouts++; moveRaider(s, p, a, rand); }
+    if (a.card === 'lookout') moveRaider(s, p, a);
     if (a.card === 'season') { must(targets(s, p, 'season').includes(a.tile), 'Elige una casilla libre del Encapuchado.'); produce(s, null, a.tile); }
     if (a.card === 'wind') s.turn.wind = true;
     if (a.card === 'tide') { const got = bag(); got.amber = grant(s, p, 'amber', 2); say(s, 'gain', { p, got }); }

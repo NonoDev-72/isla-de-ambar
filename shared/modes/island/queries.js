@@ -1,7 +1,7 @@
 // Consultas sobre el estado: no modifican nada.
 
 import { getBoard } from './board.js';
-import { bag, total } from '../../core/resources.js';
+import { bag } from '../../core/resources.js';
 import { produces, TITLE_POINTS } from './constants.js';
 
 export function count(s, p, type) {
@@ -43,12 +43,6 @@ export function targets(s, p, kind) {
   return [];
 }
 
-/** Rivales a los que se puede robar si el Encapuchado va a `tile`. */
-export function victims(s, p, tile) {
-  const owners = getBoard(s.seed).tiles[tile].verts.map(v => s.buildings[v]?.p).filter(o => o !== undefined && o !== p);
-  return [...new Set(owners)].filter(o => (s.players[o].hand ? total(s.players[o].hand) : s.players[o].handCount) > 0);
-}
-
 export function bankRate(s, p, res) {
   if (s.turn.wind && s.turn.p === p) return 2;
   const b = getBoard(s.seed);
@@ -81,12 +75,10 @@ export function routeLength(s, p) {
   return Math.max(0, ...mine.flatMap(e => [walk(b.edges[e].a), walk(b.edges[e].b)]));
 }
 
-export function score(s, p, { hidden = true } = {}) {
+export function score(s, p) {
   let n = s.players[p].offerings;
   for (const b of Object.values(s.buildings)) if (b.p === p) n += b.type === 'settlement' ? 1 : 2;
   if (s.route === p) n += TITLE_POINTS;
-  if (s.guard === p) n += TITLE_POINTS;
-  if (hidden && s.players[p].cards) n += s.players[p].cards.filter(c => c.type === 'relic').length;
   return n;
 }
 
