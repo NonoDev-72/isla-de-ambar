@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import WebSocket from 'ws';
 import { createServer } from '../server/index.js';
-import { botAction } from '../shared/bot.js';
-import { waitingFor } from '../shared/engine.js';
+import { botAction } from '../shared/modes/island/bot/index.js';
+import { waitingFor } from '../shared/modes/island/engine.js';
 
 async function setup(t, opts) {
   const app = createServer({ speed: 0.001, ...opts });

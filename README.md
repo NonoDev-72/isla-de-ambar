@@ -74,9 +74,20 @@ Las reglas completas están dentro del juego. Costes y cantidades se ajustan al 
 
 ## Estructura
 
-- `shared/`: generador de islas, motor de reglas, bots y mesa. Lo usan navegador y servidor.
-- `shared/tides.js` y `tides-bot.js`: motor y bot de Mareas y Corsarios. `modes.js` elige el motor de cada modalidad.
-- `server/`: salas por WebSocket. Valida cada jugada y solo envía a cada persona lo que puede ver.
-- `client/`: interfaz y escena Three.js. `client/src/assets3d/` es el set 3D del proyecto; `pieces.js` añade faro, santuario y vetas de ámbar.
+    shared/    reglas del juego; las usan navegador y servidor
+      core/      piezas comunes: errores, recursos, azar, turnos, comercio, bots
+      modes/     un motor por modalidad (island/, tides/) y el catálogo
+      table.js   la mesa: turnos, bots y vistas por jugador
+    server/    salas por WebSocket (http, rooms, sockets, messages/)
+    client/src/
+      app/       pantallas de menú y arranque de partidas
+      game/      pantalla de juego y sus componentes (barra, dock, crónica...)
+      modes/     lo propio de cada modalidad en la interfaz
+      scene/     escena Three.js (tablero, cámara, selección, dados)
+      assets3d/  casillas, piezas y dados generados por código
+      ui/ audio/ net/ styles/
+    test/      reglas, bots y servidor
+
+Cómo encaja todo está en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md). Si quieres colaborar, empieza por [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Las salas online viven en memoria: si se reinicia el servidor, se pierden.

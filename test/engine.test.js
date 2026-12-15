@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, applyAction, viewFor, waitingFor, targets, score, total, RES, COST, getBoard, RuleError, routeLength, bankRate } from '../shared/engine.js';
-import { botAction } from '../shared/bot.js';
-import { seeded } from '../shared/board.js';
+import { createGame, applyAction, viewFor, waitingFor, targets, score, total, RES, COST, getBoard, RuleError, routeLength, bankRate } from '../shared/modes/island/engine.js';
+import { botAction } from '../shared/modes/island/bot/index.js';
+import { seeded } from '../shared/core/random.js';
 
 const TOTALS = { wood: 20, clay: 20, wool: 20, grain: 20, ore: 20, amber: 16 };
 

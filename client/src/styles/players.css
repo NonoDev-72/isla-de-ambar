@@ -1,0 +1,12 @@
+/* Disposición de la partida y panel de jugadores. */
+/* ---------- partida ---------- */
+.game>*{position:absolute;pointer-events:auto}
+.players{top:12px;left:12px;width:228px;display:grid;gap:7px}
+.player{display:grid;grid-template-columns:38px 1fr auto;gap:2px 10px;align-items:center;width:100%;padding:8px 12px 8px 8px;text-align:left;background:var(--panel);border-radius:12px;box-shadow:var(--lift);font-weight:400}
+.player:hover:not(:disabled){background:#1c4553}
+.player.active{box-shadow:0 0 0 3px var(--amber),var(--lift)}
+.avatar{grid-row:1/3;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--c);color:#fff;font-size:20px;box-shadow:inset 0 -4px #0003}
+.who{min-width:0;line-height:1.1}.who strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}.who em{font-style:normal;font-size:12px;color:var(--soft)}.active .who em{color:var(--amber)}
+.points{font-size:26px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.points small{font-size:13px;font-weight:500;color:var(--soft)}
+.bar{grid-column:2/4;height:6px;border-radius:3px;background:#0a1d26;overflow:hidden}.bar i{display:block;height:100%;width:var(--w);background:var(--amber);border-radius:3px;transition:width .5s}
+.stats{grid-column:1/4;display:flex;justify-content:space-between;margin-top:4px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}.stats span{display:inline-flex;gap:3px;align-items:center}.stats .title{color:#2a1800;background:var(--amber);border-radius:5px;padding:0 5px;font-weight:700}

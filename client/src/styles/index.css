@@ -1,0 +1,13 @@
+/* El orden importa: lo último gana. responsive.css va siempre al final. */
+@import './base.css';
+@import './menu.css';
+@import './players.css';
+@import './prompt.css';
+@import './chronicle.css';
+@import './trade-offer.css';
+@import './dock.css';
+@import './board-overlays.css';
+@import './dialogs.css';
+@import './tides.css';
+@import './help.css';
+@import './responsive.css';

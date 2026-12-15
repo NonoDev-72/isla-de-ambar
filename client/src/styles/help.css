@@ -1,0 +1,10 @@
+/* Ayuda, fichas de jugador y bienvenida. */
+.icon.huge{width:40px;height:40px;color:var(--amber)}
+.help{line-height:1.45}.help ol{padding-left:20px;display:grid;gap:4px}.what{display:flex;gap:14px;align-items:center;font-size:17px}
+.state{display:grid;gap:8px;background:#0a1d26;border-radius:10px;padding:12px}.ok{color:#8fe0a4;font-weight:700}.state .warn{color:#ffc46b;font-weight:700}
+.ways{display:grid;gap:7px;font-size:15px}.ways li{display:flex;gap:8px;align-items:flex-start}.ways .icon{margin-top:3px}
+.tipbox{display:flex;gap:10px;background:#fff1cf;color:#2a1c05;border-radius:10px;padding:10px 12px}.tipbox .icon{width:22px;height:22px;color:#c77700}
+.bigart{position:relative;height:150px;border-radius:12px;overflow:hidden}.bigart .art{width:100%;height:100%}.bigart b{position:absolute;right:12px;top:12px;min-width:52px;text-align:center;background:#fffaf0;color:#14262e;border-radius:10px;font-size:32px;line-height:48px;font-weight:800}
+.facts{display:grid;gap:12px}.fact{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center}.fact .icon{color:var(--amber)}.fact small{display:block;color:var(--soft)}.fact strong{font-size:20px;font-variant-numeric:tabular-nums}
+.welcome ul{display:grid;gap:16px}.welcome li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}.welcome p{color:var(--soft)}
+.welcome b{font-size:17px}

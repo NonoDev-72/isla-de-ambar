@@ -1,8 +1,8 @@
 // Una mesa de juego: estado + asientos + bots. La usan el navegador (local) y el
 // servidor (online), de modo que ambos modos comparten exactamente el mismo flujo.
 
-import { waitingFor } from './engine.js';
-import { rulesFor } from './modes.js';
+import { waitingFor } from './core/turn.js';
+import { rulesFor } from './modes/index.js';
 
 const PACE = { roll: 700, fate: 1900, setup: 650, reply: 800, endTurn: 900, main: 1000, raider: 1500, discard: 900 };
 

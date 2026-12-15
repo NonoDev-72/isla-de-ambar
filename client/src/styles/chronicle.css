@@ -1,0 +1,7 @@
+/* Barra de herramientas, crónica y chat. */
+.tools{top:12px;right:12px;display:flex;gap:6px}
+.tool{width:44px;padding:0;background:var(--panel);box-shadow:var(--lift);position:relative}.tool i{position:absolute;top:-4px;right:-4px;min-width:20px;border-radius:10px;background:var(--amber);color:#2a1800;font:700 12px/20px inherit;font-style:normal}
+.side{top:64px;right:12px;width:270px;max-height:min(380px,calc(100vh - 300px));display:flex;flex-direction:column;background:var(--panel);box-shadow:var(--lift);border-radius:14px;overflow:hidden}
+.log{overflow:auto;padding:10px 12px;font-size:14px;display:grid;gap:5px;color:var(--soft);scrollbar-width:thin}
+.log b{color:var(--c,inherit)}.log .chip b,.chip b{color:inherit}.log .chip{font-size:12px;padding:0 5px;margin:0 1px}.log .sep{border-top:1px solid var(--ink3);padding-top:5px}.log .msg{color:var(--text)}
+.chat{display:flex;gap:6px;padding:8px;border-top:1px solid var(--ink3)}
