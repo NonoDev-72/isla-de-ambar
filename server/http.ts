@@ -11,7 +11,8 @@ const decodeSafe = (s: string): string | null => { try { return decodeURICompone
 export function createHttpHandler(dist: string, env: LegalEnv = process.env) {
   const legal: Record<string, () => string> = { '/aviso-legal': () => legalNotice(env), '/privacidad': () => privacyPolicy(env) };
   return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
-    const path = decodeSafe(new URL(req.url ?? '/', 'http://x').pathname);
+    let path = decodeSafe(new URL(req.url ?? '/', 'http://x').pathname);
+    if (path === '/licencias') path = '/licencias.html';
     if (path === '/salud') { res.end('ok'); return; }
     if (!['GET', 'HEAD'].includes(req.method ?? '') || path === null) { res.writeHead(400).end(); return; }
     if (Object.hasOwn(legal, path)) {

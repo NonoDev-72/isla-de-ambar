@@ -18,7 +18,7 @@ function page(title: string, body: string) {
 <style>body{font:16px/1.6 system-ui,sans-serif;background:#0e2732;color:#e9eef0;margin:0}main{max-width:46rem;margin:0 auto;padding:32px 20px 64px}
 h1{color:#ffab2e}h2{margin-top:2em;font-size:1.15em}a{color:#ffc36b}table{border-collapse:collapse;width:100%}td,th{border:1px solid #2c4a56;padding:6px 8px;text-align:left;vertical-align:top}
 nav{margin-bottom:24px}</style></head>
-<body><main><nav><a href="/">← Volver al juego</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/licencias.txt">Licencias</a></nav>
+<body><main><nav><a href="/">← Volver al juego</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/privacidad">Privacidad</a> · <a href="/licencias">Licencias</a></nav>
 <h1>${title}</h1>${body}</main></body></html>`;
 }
 
@@ -28,7 +28,7 @@ export function legalNotice(env: LegalEnv) {
 <p>Isla de Ámbar es un proyecto personal hecho por afición, sin ánimo de lucro ni actividad comercial: es gratuito, no tiene anuncios, compras ni registro, y no está vinculado a ninguna empresa. Contacto: ${contact(env)}.</p>
 
 <h2>Propiedad intelectual</h2>
-<p>El nombre, las reglas, los textos, los modelos 3D, los sonidos y el resto del contenido del juego son originales. El código fuente se publica bajo licencia MIT. El juego usa componentes de terceros con licencias libres, que se detallan en <a href="/licencias.txt">licencias.txt</a>.</p>
+<p>El nombre, las reglas, los textos, los modelos 3D, los sonidos y el resto del contenido del juego son originales. El código fuente se publica bajo licencia MIT. El juego usa componentes de terceros con licencias libres, que se detallan en la <a href="/licencias">página de licencias</a>.</p>
 
 <h2>Uso del chat y de los nombres</h2>
 <p>Los nombres y mensajes que se escriben en una sala los ve el resto de personas de esa sala. Cada persona es responsable de lo que escribe: no se permiten contenidos ilegales, ofensivos o que vulneren derechos de terceros. Para avisar de un contenido inadecuado, usa el contacto de arriba.</p>
