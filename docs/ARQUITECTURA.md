@@ -10,6 +10,10 @@ navegador ── acción ──▶ servidor ──▶ motor (shared/modes/*) ─
      └──────────────── vista de cada jugador ◀──────────────────┘
 ```
 
+## Sincronización online
+
+El servidor es la única fuente de verdad y envía la vista completa de cada persona tras cada cambio. Como la conexión puede morir sin aviso (móvil bloqueado, cambio de pestaña), `client/src/net/client.js` manda un `ping` cada 10 s y reconecta si el servidor lleva 25 s callado. Al volver a la pestaña pide `sync`, y el servidor devuelve la sala y la partida actuales. `GameScreen.push` descarta estados repetidos o más antiguos que el que ya se ve.
+
 ## shared/
 
 Sin dependencias de navegador ni de Node. Es JS puro, determinista y con azar sembrado (`core/random.js`).
@@ -19,7 +23,7 @@ Sin dependencias de navegador ni de Node. Es JS puro, determinista y con azar se
 | `core/` | `errors` (`RuleError`, `must`), `resources`, `random`, `turn`, `log`, `actions` (despachador `makeApplyAction`), `trade` (comercio común), `bot-utils` |
 | `modes/catalog.js` | nombre, texto y puntos por defecto de cada modalidad |
 | `modes/index.js` | `rulesFor(mode)` devuelve el motor de una modalidad |
-| `modes/island/` | clásica y de ámbar: `board`, `constants`, `queries`, `economy`, `actions/`, `bot/`, `engine.js` (API pública) |
+| `modes/island/` | Isla de Ámbar: `board`, `constants`, `queries`, `economy`, `actions/`, `bot/`, `engine.js` (API pública) |
 | `modes/tides/` | Mareas y Corsarios, con la misma forma |
 | `table.js` | mesa: turnos, bots, temporizador y vistas |
 
@@ -53,7 +57,7 @@ Cada motor expone lo mismo: `createGame`, `applyAction`, `viewFor` y su bot (`bo
 
 - Datos: `help`, `noSum`, `sounds`, `resources(view)`, `costOf(view, k)`, `rate(game, r)`.
 - Reglas e ayuda: `bot(view)`, `showRules(view)`, `showCosts(view)`, `describe(game, a)`, `hint(game, a)`.
-- Tablero: `syncBoard`, `reap`, `renderTargets`, `tipContent`, y opcionalmente `detach`, `effect`, `forced`.
+- Tablero: `syncBoard`, `reap`, `renderTargets`, `tipContent`, y opcionalmente `detach` y `effect`.
 - Textos: `logLines`, `topic`, `situation`, y opcionalmente `badge`.
 - Jugadores y recursos: `stats`, `playerFacts`, `tally`, `sources`, `uses`.
 - Mano: `actions`, y opcionalmente `cards`.

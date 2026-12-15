@@ -29,8 +29,7 @@ No necesita variables de entorno, volúmenes ni base de datos. Usa **una sola r�
 
 ## Modalidades
 
-- **Clásica**: versión esencial, sin ámbar, ofrendas, sobornos ni retoque de dados. El desierto no produce. 10 puntos por defecto. El faro cuesta 2 arcilla, 1 grano y 1 mineral; la expedición, 1 lana y 1 grano.
-- **Isla de Ámbar**: reglas completas, 12 puntos por defecto.
+- **Isla de Ámbar**: construye en una isla irregular con una laguna central, retoca los dados con ámbar y haz ofrendas. 12 puntos por defecto.
 - **Mareas y Corsarios**: modo naval con reglas y construcciones propias, 15 puntos por defecto.
 
 ### Mareas y Corsarios en breve
@@ -62,15 +61,15 @@ Gana quien llegue a los puntos elegidos (8, 10, 12 o 15) en su turno.
 | Poblado | 1 madera, 2 arcilla, 1 grano | 1 punto, produce 1 |
 | Villa | 1 lana, 1 grano, 2 mineral | 2 puntos, produce 2 |
 | Faro | 2 arcilla, 1 mineral, 1 ámbar | 2 puntos, solo en costa; banco 3:1 y protege sus casillas |
-| Expedición | 1 lana, 1 ámbar | Roba una carta |
+| Expedición | 1 lana, 1 ámbar | Roba una carta (Vigía, Estación fértil, Atajo, Viento a favor o Marea de ámbar) |
 | Ofrenda | 2, 3 y 4 de ámbar | 1 punto cada una |
 
 - La isla es distinta en cada partida y rodea una laguna central.
 - Tras tirar se puede pagar 1 de ámbar para cambiar la suma en 1.
-- Con un 7, quien pase de 8 recursos baja a 6 y se mueve el Encapuchado. Se le puede sobornar con 1 de ámbar.
-- Gran Ruta (desde 6 caminos) y Guardia de la Isla (desde 3 Vigías) dan 2 puntos cada una.
+- Con un 7 nadie descarta ni pierde nada: quien tiró mueve al Encapuchado, que bloquea una casilla, y cobra del banco 1 recurso de ese terreno. Se le puede sobornar con 1 de ámbar.
+- La Gran Ruta (desde 6 caminos seguidos) da 2 puntos.
 
-Las reglas completas están dentro del juego. Costes y cantidades se ajustan al principio de `shared/engine.js`.
+Las reglas completas están dentro del juego. Costes y cantidades se ajustan en `shared/modes/island/constants.js`.
 
 ## Estructura
 
