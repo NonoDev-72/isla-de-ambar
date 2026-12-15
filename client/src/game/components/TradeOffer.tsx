@@ -15,7 +15,7 @@ export function TradeOffer({ game }: { game: Game }) {
   const v = game.view as View, t = v.trade;
   if (!t || (t.from !== v.you && t.replies[v.you] === undefined)) return <section className="offer" hidden />;
   if (t.from === v.you) {
-    const rejected = Object.values(t.replies).every(r => r === false), left = 5 - (v.turn.offers ?? 0);
+    const rejected = Object.values(t.replies).every(r => r === false);
     return (
       <section className="offer">
         <h3>Tu oferta</h3><Deal a="Das" A={t.give} b="Recibes" B={t.want} />
@@ -26,7 +26,7 @@ export function TradeOffer({ game }: { game: Game }) {
           <>
             <p>Nadie quiere este trato.</p>
             <div className="acts">
-              <button className="primary" disabled={left <= 0} onClick={() => { game.do({ type: 'closeTrade' }); showTrade(game, 'players'); }}>{left > 0 ? 'Hacer otro trato' : 'Sin más ofertas este turno'}</button>
+              <button className="primary" onClick={() => { game.do({ type: 'closeTrade' }); showTrade(game, 'players'); }}>Hacer otro trato</button>
               <button onClick={() => game.do({ type: 'closeTrade' })}>Cerrar</button>
             </div>
           </>
