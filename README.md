@@ -96,9 +96,9 @@ Las salas online viven en memoria: si se reinicia el servidor, se pierden.
 
 ## Aspectos legales
 
-El juego sirve tres páginas, enlazadas desde la pantalla de inicio: `/aviso-legal`, `/privacidad` y `/licencias.txt` (licencias propias y de terceros). Es un proyecto personal sin fines comerciales, así que no muestran datos de quien lo publica. Si quieres dar un correo de contacto (puede ser genérico), ponlo en la variable opcional `CONTACT_EMAIL`; si no, se enlaza a las incidencias de GitHub.
+El juego sirve tres páginas, enlazadas desde la pantalla de inicio: `/aviso-legal`, `/privacidad` y `/licencias` (licencias propias y de terceros; también en texto plano en `/licencias.txt`). Es un proyecto personal sin fines comerciales, así que no muestran datos de quien lo publica. Si quieres dar un correo de contacto (puede ser genérico), ponlo en la variable opcional `CONTACT_EMAIL`; si no, se enlaza a las incidencias de GitHub.
 
-`licencias.txt` se genera en cada `npm run build` con `scripts/licenses.mjs`; si añades una dependencia que acabe en el navegador, añádela a su lista.
+`licencias.html` y `licencias.txt` se generan en cada `npm run build` con `scripts/licenses.mjs`; si añades una dependencia que acabe en el navegador, añádela a su lista.
 
 El juego no usa cookies ni analítica, y las fuentes se sirven desde el propio servidor. Lo que guarda en el navegador (`localStorage`/`sessionStorage`) es solo lo necesario para funcionar, así que no hace falta banner de cookies. Si algún día añades anuncios, donaciones, analítica o recursos de otros dominios, habrá que revisar el aviso legal y la privacidad.
 
