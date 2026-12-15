@@ -2,8 +2,8 @@
 import { h, chip, bagChips, plural, list } from '../../ui/index.js';
 import { RES_NAME, TERRAIN_RES } from '../../../../shared/core/resources.js';
 import { getBoard, PIPS } from '../../../../shared/modes/island/board.js';
-import { isClassic, produces } from '../../../../shared/modes/island/constants.js';
-import { victims, yieldFor } from '../../../../shared/modes/island/queries.js';
+import { produces } from '../../../../shared/modes/island/constants.js';
+import { yieldFor } from '../../../../shared/modes/island/queries.js';
 import { TERRAIN_INFO } from '../../assets3d/index.js';
 
 const low = r => RES_NAME[r].toLowerCase();
@@ -13,7 +13,7 @@ export function tipContent(game, i) {
   const odds = n => `sale en ${plural(PIPS[n], 'tirada', 'tiradas')} de cada 36`;
   const owners = t => [...new Set(t.verts.map(x => v.buildings[x]?.p).filter(p => p !== undefined))];
   const site = x => h('div.yield', b.verts[x].tiles.filter(t => produces(v, b.tiles[t])).map(t => h('span', chip(TERRAIN_RES[b.tiles[t].terrain]), h('b', String(b.tiles[t].num)))));
-  if (i.type === 'lagoon') return [h('b', 'Laguna'), h('p', isClassic(v) ? 'El Encapuchado empieza aquí la partida.' : 'Aquí se hacen las ofrendas de ámbar. El Encapuchado vuelve a ella cuando lo sobornan.')];
+  if (i.type === 'lagoon') return [h('b', 'Laguna'), h('p', 'Aquí se hacen las ofrendas de ámbar. El Encapuchado empieza en ella y vuelve cuando lo sobornan.')];
   if (i.type === 'harbor') { const r = b.harbors[i.id].res; return [h('b', r ? `Muelle de ${low(r)}` : 'Muelle general'), h('p', r ? `Con una construcción en él, cambias 2 de ${low(r)} por 1 de lo que quieras.` : 'Con una construcción en él, cambias 3 recursos iguales por 1.')]; }
   if (i.type === 'tile') {
     const t = b.tiles[i.id], who = owners(t);
@@ -35,6 +35,5 @@ export function tipContent(game, i) {
   }
   const t = b.tiles[i.id], who = owners(t);
   if (kind === 'season') { const y = yieldFor(v, null, i.id); return [h('b', TERRAIN_INFO[t.terrain].nombre), who.length ? who.map(p => h('p', `${p === me ? 'Tú recibes' : `${v.players[p].name} recibe`} `, h('span.chips', bagChips(y[p])))) : h('p', 'Nadie recibiría nada.')]; }
-  const prey = victims(v, me, i.id);
-  return [h('b', `Bloquear ${TERRAIN_INFO[t.terrain].nombre}${produces(v, t) ? ` ${t.num}` : ''}`), h('p', prey.length ? `Robas 1 recurso a ${list(prey.map(p => v.players[p].name)).replace(/ y ([^y]*)$/, ' o $1')}.` : 'No podrás robar a nadie aquí.'), who.includes(me) && h('p.warn', 'Ojo: también bloquea tu producción.')];
+  return [h('b', `Bloquear ${TERRAIN_INFO[t.terrain].nombre}${produces(v, t) ? ` ${t.num}` : ''}`), h('p', produces(v, t) ? `Cobras 1 de ${low(TERRAIN_RES[t.terrain])} del banco.` : 'No cobras nada aquí.'), who.includes(me) && h('p.warn', 'Ojo: también bloquea tu producción.')];
 }

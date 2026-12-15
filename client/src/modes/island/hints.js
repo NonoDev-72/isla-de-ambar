@@ -15,10 +15,10 @@ export function siteText(game, x) {
 }
 
 export function describe(game, a) {
-  const v = game.view, N = i => v.players[i]?.name;
+  const v = game.view;
   if (a.type === 'place') return v.setup.last === null ? `Prueba aquí: ${siteText(game, a.at)}` : 'Este camino apunta hacia el mejor cruce libre cercano.';
   if (a.type === 'fate') { const s = v.dice.v[0] + v.dice.v[1]; return a.die == null ? `Deja el ${s}: cambiarlo no compensa el ámbar.` : `Cámbialo a ${s + a.delta}: te sale a cuenta.`; }
-  if (a.type === 'raider') return `Llévalo a esa casilla${a.victim != null ? ` y roba a ${N(a.victim)}` : ''}: es donde más frena a tus rivales.`;
+  if (a.type === 'raider') return 'Llévalo a esa casilla: es donde más frena a tus rivales y además cobras el tributo.';
   if (a.type === 'build') return { road: 'Construye este camino para acercarte a un buen sitio.', settlement: `Funda aquí: ${a.piece === 'settlement' ? siteText(game, a.at) : ''}`, city: 'Convierte este poblado en villa: es de los que más produce.', lighthouse: 'Pon un faro aquí: ganas 1 punto más y mejores cambios con el banco.' }[a.piece];
   if (a.type === 'bankTrade') return `Cambia ${bankRate(v, v.you, a.give)} de ${low(a.give)} por 1 de ${low(a.want)} en el banco: te acerca a tu próxima construcción.`;
   if (a.type === 'playCard') return `Juega tu carta ${CARDS[a.card].name}. ${CARDS[a.card].text}`;
