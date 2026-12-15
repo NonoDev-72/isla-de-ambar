@@ -82,8 +82,8 @@ Las reglas completas están dentro del juego. Costes y cantidades se ajustan en 
       table.ts   la mesa: turnos, bots y vistas por jugador
     server/    salas por WebSocket (http, rooms, sockets, messages/)
     client/src/
-      app/       pantallas de menú y arranque de partidas
-      game/      pantalla de juego y sus componentes (barra, dock, crónica...)
+      app/       pantallas de menú y arranque de partidas (React)
+      game/      pantalla de juego: controlador y componentes React (barra, mano, crónica...)
       modes/     lo propio de cada modalidad en la interfaz
       scene/     escena Three.js (tablero, cámara, selección, dados)
       assets3d/  casillas, piezas y dados generados por código

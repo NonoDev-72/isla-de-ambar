@@ -19,8 +19,8 @@ Antes de empezar lee [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): explica dónd
 |---|---|
 | Cambiar una regla o un coste | `shared/modes/<modalidad>/` (y su test) |
 | Mejorar un bot | `shared/modes/<modalidad>/bot/` |
-| Cambiar un texto de ayuda o de la crónica | `client/src/modes/<modalidad>/` (`help.js`, `log.js`) |
-| Retocar un componente de la pantalla | `client/src/game/components/` y `client/src/styles/` |
+| Cambiar un texto de ayuda o de la crónica | `client/src/modes/<modalidad>/` (`help.ts`, `log.tsx`) |
+| Retocar un componente de la pantalla | `client/src/game/components/` (React) y `client/src/styles/` |
 | Añadir o cambiar una pieza o casilla 3D | `client/src/assets3d/` |
 | Añadir una modalidad | sección «Añadir una modalidad» de la arquitectura |
 | Tocar salas o conexión | `server/` |
@@ -32,9 +32,17 @@ Antes de empezar lee [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md): explica dónd
 - Las vistas (`viewFor`) no pueden revelar manos ajenas ni nada oculto. Hay tests que lo vigilan.
 - El azar sale siempre de `core/random.ts` con semilla, para que las partidas se puedan reproducir.
 
+## Cómo añadir un componente de la partida
+
+1. Crea `client/src/game/components/MiPieza.tsx` con una función que reciba `{ game }` y devuelva JSX. Lee lo que necesites de `game.view` (la vista del motor) y `game.mode`.
+2. Añádela en `game/GameView.tsx`. Se vuelve a pintar sola cada vez que `game` cambia (`useGame`).
+3. Para cambiar algo, llama a `game.do({ type: ... })` (acción del motor) o a `game.setMode(...)`; nunca modifiques `game.view`.
+4. Si abre una ventana, usa `game.open(título, cerrar => <...>)`. Si es un aviso breve, `toast(texto)`.
+5. Pon sus estilos en `client/src/styles/` y, si anima algo, en `motion.css` (con su regla de «movimiento reducido»).
+
 ## Estilo
 
-- `shared/`, `server/` y `test/` están en TypeScript estricto; `client/` sigue en JavaScript con módulos ES, sin framework. Los imports relativos llevan la extensión `.ts`, y no se usan `enum`, `namespace` ni propiedades de parámetro (Node solo borra los tipos, no los transforma). Archivos cortos: una responsabilidad por archivo.
+- `shared/`, `server/` y `test/` están en TypeScript estricto; `client/src` usa React con TypeScript (`.tsx`); solo la escena 3D, la red y el audio siguen en JavaScript. Los imports relativos llevan la extensión `.ts`, y no se usan `enum`, `namespace` ni propiedades de parámetro (Node solo borra los tipos, no los transforma). Archivos cortos: una responsabilidad por archivo.
 - Cada archivo empieza con un comentario de una línea que dice para qué sirve.
 - El texto visible y los comentarios, en español.
 - Se respeta el estilo del entorno (comillas simples, punto y coma, sangría de 2 espacios; ver `.editorconfig`).
