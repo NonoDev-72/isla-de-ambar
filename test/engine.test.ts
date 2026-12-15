@@ -1,26 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, applyAction, viewFor, waitingFor, targets, score, total, RES, TERRAIN_RES, COST, getBoard, RuleError, routeLength, bankRate } from '../shared/modes/island/engine.js';
-import { botAction } from '../shared/modes/island/bot/index.js';
-import { seeded } from '../shared/core/random.js';
+import { createGame, applyAction, viewFor, waitingFor, targets, score, total, RES, TERRAIN_RES, COST, getBoard, RuleError, routeLength, bankRate } from '../shared/modes/island/engine.ts';
+import { botAction } from '../shared/modes/island/bot/index.ts';
+import { seeded } from '../shared/core/random.ts';
+import type { Cost, Level } from '../shared/core/types.ts';
+import type { IslandState } from '../shared/modes/island/types.ts';
 
 const TOTALS = { wood: 20, clay: 20, wool: 20, grain: 20, ore: 20, amber: 16 };
 
-function checkInvariants(s) {
+function checkInvariants(s: IslandState) {
   for (const r of RES) {
     assert.equal(s.bank[r] + s.players.reduce((n, p) => n + p.hand[r], 0), TOTALS[r], `conservación de ${r}`);
     assert.ok(s.bank[r] >= 0 && s.players.every(p => p.hand[r] >= 0), `sin negativos de ${r}`);
   }
   const b = getBoard(s.seed);
-  for (const v of Object.keys(s.buildings)) assert.ok(b.verts[v].adj.every(a => !s.buildings[a]), 'regla de distancia');
+  for (const v of Object.keys(s.buildings).map(Number)) assert.ok(b.verts[v].adj.every(a => !s.buildings[a]), 'regla de distancia');
 }
 
-function play(n, seed, level = 'normal', mode = 'amber') {
+function play(n: number, seed: number, level: Level = 'normal', mode = 'amber') {
   const rand = seeded(seed);
   let s = createGame({ players: [...Array(n)].map((_, i) => `J${i}`), seed, mode, rand }), steps = 0;
   while (s.phase !== 'over' && steps++ < 8000) {
     const p = waitingFor(s)[0];
-    s = applyAction(s, p, botAction(viewFor(s, p), p, level), rand);
+    s = applyAction(s, p, botAction(viewFor(s, p), p, level)!, rand);
     if (steps % 10 === 0) checkInvariants(s);
   }
   checkInvariants(s);
@@ -28,16 +30,16 @@ function play(n, seed, level = 'normal', mode = 'amber') {
 }
 
 /** Partida justo tras la colocación inicial, con mano a medida para quien tiene el turno. */
-function midGame(hand = {}, n = 3) {
+function midGame(hand: Cost = {}, n = 3) {
   const rand = seeded(5);
   let s = createGame({ players: [...'ABCD'].slice(0, n), seed: 5, rand });
-  while (s.phase === 'setup') { const p = waitingFor(s)[0]; s = applyAction(s, p, botAction(viewFor(s, p), p), rand); }
+  while (s.phase === 'setup') { const p = waitingFor(s)[0]; s = applyAction(s, p, botAction(viewFor(s, p), p)!, rand); }
   const p = s.turn.p;
   s.phase = 'main';
   for (const r of RES) s.players[p].hand[r] = hand[r] ?? 0;
   return { s, p };
 }
-const denied = (fn, re) => assert.throws(fn, e => e instanceof RuleError && (!re || re.test(e.message)));
+const denied = (fn: () => unknown, re?: RegExp) => assert.throws(fn, e => e instanceof RuleError && (!re || re.test(e.message)));
 
 test('300 islas: válidas, deterministas y con 8 muelles', () => {
   for (let seed = 1; seed <= 300; seed++) {
@@ -54,7 +56,7 @@ test('las partidas entre bots siempre terminan con ganador', () => {
   for (let i = 1; i <= 60; i++) {
     const s = play(2 + i % 3, i, i % 5 ? 'normal' : 'easy');
     assert.equal(s.phase, 'over', `semilla ${i}`);
-    assert.ok(score(s, s.winner) >= s.target);
+    assert.ok(score(s, s.winner!) >= s.target);
     turns.push(s.turn.n);
   }
   turns.sort((a, b) => a - b);
@@ -76,7 +78,7 @@ test('construir cobra el coste exacto y respeta conexión', () => {
   assert.equal(total(t.players[p].hand), 0);
   assert.equal(t.roads[at], p);
   assert.equal(s.roads[at], undefined, 'el estado anterior no cambia');
-  const far = getBoard(s.seed).edges.find(e => !targets(s, p, 'road').includes(e.id)).id;
+  const far = getBoard(s.seed).edges.find(e => !targets(s, p, 'road').includes(e.id))!.id;
   denied(() => applyAction(s, p, { type: 'build', piece: 'road', at: far }));
   denied(() => applyAction(t, p, { type: 'build', piece: 'road', at: targets(t, p, 'road')[0] }), /recursos/);
 });
@@ -88,7 +90,7 @@ test('pulir el destino cuesta 1 de ámbar y cambia un dado', () => {
   assert.equal(r.phase, 'fate');
   denied(() => applyAction(r, p, { type: 'fate', die: 0, delta: 2 }));
   const f = applyAction(r, p, { type: 'fate', die: 0, delta: 1 }, () => 0);
-  assert.deepEqual(f.dice.v, [4, 3]);
+  assert.deepEqual(f.dice!.v, [4, 3]);
   assert.equal(f.phase, 'raider');
   assert.equal(f.players[p].hand.amber, 0);
 });
@@ -97,7 +99,7 @@ test('con un 7 nadie descarta ni roba: quien mueve al Encapuchado cobra un tribu
   const { s, p } = midGame({ wood: 10 });
   s.phase = 'roll';
   const vals = [0, 0.99];
-  const r = applyAction(s, p, { type: 'roll' }, () => vals.shift());
+  const r = applyAction(s, p, { type: 'roll' }, () => vals.shift()!);
   assert.equal(r.phase, 'raider');
   assert.equal(r.players[p].hand.wood, 10, 'no se descarta nada aunque se lleven muchos recursos');
   const b = getBoard(r.seed), tile = targets(r, p, 'raider')[0], res = TERRAIN_RES[b.tiles[tile].terrain];
@@ -119,7 +121,7 @@ test('comercio: aceptar, cerrar y no poder ofrecer lo que no tienes', () => {
   let t = applyAction(s, p, { type: 'offer', give: { wood: 2 }, want: { ore: 1 } });
   denied(() => applyAction(t, p, { type: 'endTurn' }), /oferta/);
   denied(() => applyAction(t, p, { type: 'closeTrade', with: q }), /aceptado/);
-  t = applyAction(t, q, { type: 'reply', id: t.trade.id, yes: true });
+  t = applyAction(t, q, { type: 'reply', id: t.trade!.id, yes: true });
   t = applyAction(t, p, { type: 'closeTrade', with: q });
   assert.equal(t.players[p].hand.ore, 1);
   assert.equal(t.players[q].hand.wood, 2);
@@ -131,7 +133,7 @@ test('ofrendas, soborno y faro', () => {
   let t = applyAction(s, p, { type: 'offering' });
   assert.equal(score(t, p), score(s, p) + 1);
   assert.equal(t.players[p].hand.amber, 4);
-  t.raider = getBoard(s.seed).verts[Object.keys(t.buildings).find(v => t.buildings[v].p === p)].tiles[0];
+  t.raider = getBoard(s.seed).verts[Number(Object.keys(t.buildings).find(v => t.buildings[Number(v)].p === p))].tiles[0];
   t = applyAction(t, p, { type: 'bribe' });
   assert.equal(t.raider, null);
   const coast = targets(t, p, 'lighthouse');
@@ -155,12 +157,12 @@ test('una carta no se juega el turno en que se compra', () => {
 
 test('un poblado rival corta la ruta', () => {
   const { s, p } = midGame();
-  const b = getBoard(s.seed), path = [];
+  const b = getBoard(s.seed), path: number[] = [];
   s.roads = {}; s.buildings = {};
   // línea abierta de 6 tramos (búsqueda en profundidad sin repetir vértice ni cerrar anillo)
-  const line = (v, seen) => seen.length === 7 ? seen : b.verts[v].adj.filter(w => !seen.includes(w) && (seen.length < 6 || !b.verts[w].adj.includes(seen[0]))).reduce((r, w) => r ?? line(w, [...seen, w]), null);
-  path.push(...line(0, [0]));
-  for (let i = 0; i < 6; i++) s.roads[b.edges.find(e => [e.a, e.b].includes(path[i]) && [e.a, e.b].includes(path[i + 1])).id] = p;
+  const line = (v: number, seen: number[]): number[] | null => seen.length === 7 ? seen : b.verts[v].adj.filter(w => !seen.includes(w) && (seen.length < 6 || !b.verts[w].adj.includes(seen[0]))).reduce<number[] | null>((r, w) => r ?? line(w, [...seen, w]), null);
+  path.push(...line(0, [0])!);
+  for (let i = 0; i < 6; i++) s.roads[b.edges.find(e => [e.a, e.b].includes(path[i]) && [e.a, e.b].includes(path[i + 1]))!.id] = p;
   assert.equal(routeLength(s, p), 6);
   s.buildings[path[3]] = { p: (p + 1) % 3, type: 'settlement' };
   assert.equal(routeLength(s, p), 3);

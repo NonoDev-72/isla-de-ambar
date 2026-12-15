@@ -2,25 +2,35 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import WebSocket from 'ws';
-import { createServer } from '../server/index.js';
-import { botAction } from '../shared/modes/island/bot/index.js';
-import { waitingFor } from '../shared/modes/island/engine.js';
+import { createServer } from '../server/index.ts';
+import { botAction } from '../shared/modes/island/bot/index.ts';
+import { waitingFor } from '../shared/modes/island/engine.ts';
+import type { TestContext } from 'node:test';
+import type { AddressInfo } from 'node:net';
 
-async function setup(t, opts) {
+/** Mensaje del protocolo tal como llega: cada prueba comprueba los campos que le importan. */
+type Msg = { t: string; [campo: string]: any };
+
+async function setup(t: TestContext, opts?: Parameters<typeof createServer>[0]) {
   const app = createServer({ speed: 0.001, ...opts });
   app.server.listen(0, '127.0.0.1');
   await once(app.server, 'listening');
   t.after(() => app.stop());
-  return { app, url: `ws://127.0.0.1:${app.server.address().port}/ws` };
+  return { app, url: `ws://127.0.0.1:${(app.server.address() as AddressInfo).port}/ws` };
 }
 class Client {
-  constructor(url) { this.ws = new WebSocket(url); this.inbox = []; this.waiters = []; this.ws.on('message', d => { const m = JSON.parse(d); this.inbox.push(m); this.onmsg?.(m); this.waiters = this.waiters.filter(w => !w(m)); }); }
+  ws: WebSocket;
+  inbox: Msg[] = [];
+  waiters: ((m: Msg) => boolean)[] = [];
+  onmsg?: (m: Msg) => void;
+  t?: ReturnType<typeof setTimeout>;
+  constructor(url: string) { this.ws = new WebSocket(url); this.ws.on('message', d => { const m: Msg = JSON.parse(d.toString()); this.inbox.push(m); this.onmsg?.(m); this.waiters = this.waiters.filter(w => !w(m)); }); }
   async ready() { await once(this.ws, 'open'); return this; }
-  send(m) { this.ws.send(JSON.stringify(m)); }
-  next(pred) { // mira también lo ya recibido
+  send(m: Msg) { this.ws.send(JSON.stringify(m)); }
+  next(pred: (m: Msg) => boolean): Promise<Msg> { // mira también lo ya recibido
     const i = this.inbox.findIndex(pred);
     if (i >= 0) { const m = this.inbox[i]; this.inbox.splice(0, i + 1); return Promise.resolve(m); }
-    return new Promise((ok, no) => {
+    return new Promise<Msg>((ok, no) => {
       const timer = setTimeout(() => no(new Error('sin respuesta')), 5000);
       this.waiters.push(m => { if (!pred(m)) return false; clearTimeout(timer); this.inbox.length = 0; ok(m); return true; });
     });
@@ -34,7 +44,7 @@ test('dos personas y un bot juegan online una partida completa', async t => {
   const { code } = await a.next(m => m.t === 'seat');
   b.send({ t: 'join', code: code.toLowerCase(), name: 'Ana' });
   const room = await b.next(m => m.t === 'room');
-  assert.deepEqual(room.seats.map(s => s.name), ['Ana', 'Ana 2']);
+  assert.deepEqual(room.seats.map((s: Msg) => s.name), ['Ana', 'Ana 2']);
   b.send({ t: 'start' });
   assert.match((await b.next(m => m.t === 'error')).msg, /creó/);
   a.send({ t: 'addBot' });
@@ -42,13 +52,13 @@ test('dos personas y un bot juegan online una partida completa', async t => {
   a.send({ t: 'options', target: 8, turnLimit: 0 });
   await a.next(m => m.t === 'room' && m.seats.length === 3);
 
-  const finish = c => new Promise((ok, no) => {
+  const finish = (c: Client) => new Promise<number>((ok, no) => {
     const timer = setTimeout(() => no(new Error('la partida no termina')), 60_000);
     c.onmsg = m => {
       if (m.t !== 'state') return;
       const v = m.view;
       assert.equal(v.mode, 'amber');
-      v.players.forEach((p, i) => { if (i !== v.you && v.phase !== 'over') assert.equal(p.hand, undefined); });
+      v.players.forEach((p: Msg, i: number) => { if (i !== v.you && v.phase !== 'over') assert.equal(p.hand, undefined); });
       if (v.phase === 'over') { clearTimeout(timer); ok(v.winner); return; }
       // 120 ms entre jugadas para no chocar con el límite de mensajes
       if (waitingFor(v).includes(v.you)) { clearTimeout(c.t); c.t = setTimeout(() => c.send({ t: 'act', action: botAction(v, v.you) }), 101); }
@@ -58,7 +68,7 @@ test('dos personas y un bot juegan online una partida completa', async t => {
   a.send({ t: 'start' });
   const [w1, w2] = await Promise.all(done);
   assert.equal(w1, w2);
-  a.onmsg = b.onmsg = null;
+  a.onmsg = b.onmsg = undefined;
 });
 
 test('al desconectarse, un bot cubre el asiento y se puede volver', async t => {
@@ -73,14 +83,14 @@ test('al desconectarse, un bot cubre el asiento y se puede volver', async t => {
   b.ws.terminate();
   await a.next(m => m.t === 'room' && m.seats[1]?.online === false);
   await new Promise(r => setTimeout(r, 80));
-  assert.equal(app.rooms.get(code).seats[1].away, true);
+  assert.equal(app.rooms.get(code)!.seats[1].away, true);
   const c = await new Client(url).ready();
   c.send({ t: 'rejoin', code, token: 'falso' });
   await c.next(m => m.t === 'gone');
   c.send({ t: 'rejoin', code, token });
   const back = await c.next(m => m.t === 'state');
   assert.equal(back.view.you, 1);
-  assert.equal(app.rooms.get(code).seats[1].away, false);
+  assert.equal(app.rooms.get(code)!.seats[1].away, false);
 });
 
 test('mensajes malformados no tiran el servidor', async t => {
