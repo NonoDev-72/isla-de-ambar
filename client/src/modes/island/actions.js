@@ -1,6 +1,6 @@
 // Acciones de la mano en la isla: construir, comprar cartas, ofrendas, soborno y comerciar.
 import { getBoard } from '../../../../shared/modes/island/board.js';
-import { PIECES, PIECE_NAME, OFFERING_COST, costs, isClassic } from '../../../../shared/modes/island/constants.js';
+import { PIECES, PIECE_NAME, OFFERING_COST, costs } from '../../../../shared/modes/island/constants.js';
 import { count, targets } from '../../../../shared/modes/island/queries.js';
 import { total } from '../../../../shared/core/resources.js';
 import { showTrade } from '../../game/dialogs/trade.js';
@@ -14,7 +14,7 @@ export function actions(game, action, free) {
   const next = OFFERING_COST[p.offerings], haunted = v.raider !== null && getBoard(v.seed).tiles[v.raider].verts.some(x => v.buildings[x]?.p === me);
   return [pieces,
     action('card', 'Expedición', costs(v).card, v.deck ? '' : 'No quedan cartas', () => game.do({ type: 'buyCard' })),
-    !isClassic(v) && action('offering', 'Ofrenda', next ? { amber: next } : null, next ? '' : 'Ya has hecho las tres', () => game.do({ type: 'offering' })),
-    !isClassic(v) && haunted && action('bribe', 'Sobornar', { amber: 1 }, '', () => game.do({ type: 'bribe' })),
+    action('offering', 'Ofrenda', next ? { amber: next } : null, next ? '' : 'Ya has hecho las tres', () => game.do({ type: 'offering' })),
+    haunted && action('bribe', 'Sobornar', { amber: 1 }, '', () => game.do({ type: 'bribe' })),
     action('trade', 'Comerciar', null, total(p.hand) ? '' : 'No tienes recursos', () => showTrade(game))];
 }

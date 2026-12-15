@@ -3,7 +3,7 @@
 import { missing } from '../../../core/bot-utils.js';
 import { best } from '../../../core/bot-utils.js';
 import { getBoard } from '../board.js';
-import { PIECES, OFFERING_COST, costs, isClassic } from '../constants.js';
+import { PIECES, OFFERING_COST, costs } from '../constants.js';
 import { count, score, targets } from '../queries.js';
 import { vertexScore, expansion } from './evaluate.js';
 
@@ -23,7 +23,7 @@ export function goals(s, p) {
     const at = best(targets(s, p, 'lighthouse'), v => -vertexScore(s, p, v));
     if (at !== null) list.push({ piece: 'lighthouse', at, cost: costs(s).lighthouse, n: 9.5 });
   }
-  if (!isClassic(s) && me.offerings < OFFERING_COST.length) list.push({ act: 'offering', cost: { amber: OFFERING_COST[me.offerings] }, n: 8.5 - me.offerings * 0.6 });
+  if (me.offerings < OFFERING_COST.length) list.push({ act: 'offering', cost: { amber: OFFERING_COST[me.offerings] }, n: 8.5 - me.offerings * 0.6 });
   if (count(s, p, 'road') < PIECES.road) {
     const plan = expansion(s, p);
     const chase = s.route !== p && me.route >= 4 && me.route + 2 >= Math.max(...s.players.map(x => x.route));

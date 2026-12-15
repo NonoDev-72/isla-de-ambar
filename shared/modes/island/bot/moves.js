@@ -4,23 +4,23 @@ import { RES, total, covers } from '../../../core/resources.js';
 import { best, missing } from '../../../core/bot-utils.js';
 import { getBoard, PIPS } from '../board.js';
 import { produces } from '../constants.js';
-import { targets, victims, score, yieldFor, bankRate } from '../queries.js';
+import { targets, score, yieldFor, bankRate } from '../queries.js';
 import { worth, expansion } from './evaluate.js';
 import { goals } from './goals.js';
 
 export function raiderMove(s, p) {
   const b = getBoard(s.seed), spots = targets(s, p, 'raider');
-  if (!spots.length) return { tile: null, victim: null };
-  const lead = s.players.map((_, i) => 1 + score(s, i, { hidden: false }) * 0.18);
+  if (!spots.length) return { tile: null };
+  const lead = s.players.map((_, i) => 1 + score(s, i) * 0.18);
   const tile = best(spots, t => {
-    let n = victims(s, p, t).length ? 2 : 0;
+    let n = produces(s, b.tiles[t]) ? PIPS[b.tiles[t].num] * 0.3 : 0; // el tributo
     for (const v of b.tiles[t].verts) {
       const x = s.buildings[v];
       if (x && produces(s, b.tiles[t])) n += PIPS[b.tiles[t].num] * (x.type === 'city' ? 2 : 1) * (x.p === p ? -2.5 : lead[x.p]);
     }
     return n;
   });
-  return { tile, victim: best(victims(s, p, tile), v => lead[v] * 3 + s.players[v].handCount) };
+  return { tile };
 }
 
 export function playable(s, p) {
@@ -28,7 +28,7 @@ export function playable(s, p) {
   const me = s.players[p], b = getBoard(s.seed);
   const has = t => me.cards.some(c => c.type === t && c.turn < s.turn.n);
   const blocked = s.raider !== null && b.tiles[s.raider].verts.some(v => s.buildings[v]?.p === p);
-  if (has('lookout') && (blocked || me.lookouts >= 1 || Math.random() < 0.5)) return { card: 'lookout', ...raiderMove(s, p) };
+  if (has('lookout') && (blocked || Math.random() < 0.5)) return { card: 'lookout', ...raiderMove(s, p) };
   if (has('tide')) return { card: 'tide' };
   if (has('season')) {
     const gain = t => yieldFor(s, null, t).reduce((n, y, i) => n + worth(y) * (i === p ? 1 : -0.5), 0);
@@ -66,7 +66,7 @@ export function offerFor(s, p, goal) {
 export function acceptTrade(s, p) {
   const { give, want, from } = s.trade, hand = s.players[p].hand;
   if (!covers(hand, want)) return false;
-  if (score(s, from, { hidden: false }) >= s.target - 2) return false;
+  if (score(s, from) >= s.target - 2) return false;
   const after = { ...hand };
   for (const r of RES) after[r] += give[r] - want[r];
   const wish = goals(s, p).slice(0, 3);

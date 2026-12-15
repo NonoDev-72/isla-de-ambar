@@ -1,4 +1,4 @@
-// Modalidad «Isla»: sirve para la clásica y para Isla de Ámbar.
+// Modalidad «Isla de Ámbar».
 // Un objeto con todo lo que GameScreen necesita saber de ella (ver modes/README.md).
 import { dialog } from '../../ui/index.js';
 import { resOf, costs } from '../../../../shared/modes/island/constants.js';
@@ -14,7 +14,6 @@ import { stats, playerFacts, tally } from './players.js';
 import { sources, uses } from './resources.js';
 import { actions } from './actions.js';
 import { cards } from './cards.js';
-import { forced } from './dialogs.js';
 import { renderTargets } from './targets.js';
 import { describe, hint } from './hints.js';
 import { tipContent } from './tooltip.js';
@@ -25,10 +24,10 @@ export const island = {
   costOf: (view, k) => costs(view)[k],
   rate: (game, r) => bankRate(game.view, game.view.you, r),
   bot: view => botAction(view, view.you),
-  showRules: view => showRules(view?.target, view?.mode),
-  showCosts: view => dialog('Costes', () => costTable(view?.target, view?.mode)),
+  showRules: view => showRules(view?.target),
+  showCosts: view => dialog('Costes', () => costTable(view?.target)),
   syncBoard, reap, effect, logLines,
   topic, situation, stats, playerFacts, tally,
-  sources, uses, actions, cards, forced, renderTargets,
+  sources, uses, actions, cards, renderTargets,
   describe, hint, tipContent,
 };

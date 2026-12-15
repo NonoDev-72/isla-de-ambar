@@ -1,9 +1,7 @@
-// Tirada, pulir el destino, descarte y Encapuchado.
+// Tirada, pulir el destino y Encapuchado.
 
 import { must } from '../../../core/errors.js';
-import { total, readBag } from '../../../core/resources.js';
 import { say } from '../../../core/log.js';
-import { HAND_LIMIT, HAND_KEEP } from '../constants.js';
 import { nudges } from '../queries.js';
 import { pay, produce } from '../economy.js';
 import { moveRaider } from '../raider.js';
@@ -13,8 +11,7 @@ function resolveDice(s) {
   s.dice.done = true;
   if (sum !== 7) { produce(s, sum); s.phase = 'main'; return; }
   say(s, 'seven', { p: s.turn.p });
-  s.players.forEach((pl, i) => { const n = total(pl.hand); if (n > HAND_LIMIT) s.discards[i] = n - HAND_KEEP; });
-  s.phase = Object.keys(s.discards).length ? 'discard' : 'raider';
+  s.phase = 'raider';
 }
 
 export const diceActions = {
@@ -38,19 +35,9 @@ export const diceActions = {
     resolveDice(s);
   },
 
-  discard(s, p, a) {
-    must(s.phase === 'discard' && s.discards[p], 'No tienes que descartar.');
-    const give = readBag(a.give);
-    must(total(give) === s.discards[p], `Tienes que descartar ${s.discards[p]}.`);
-    pay(s, p, give);
-    say(s, 'discard', { p, n: total(give) });
-    delete s.discards[p];
-    if (!Object.keys(s.discards).length) s.phase = 'raider';
-  },
-
-  raider(s, p, a, rand) {
+  raider(s, p, a) {
     must(s.phase === 'raider', 'Ahora no puedes mover al Encapuchado.');
-    moveRaider(s, p, a, rand);
+    moveRaider(s, p, a);
     s.phase = 'main';
   },
 

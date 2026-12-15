@@ -1,5 +1,5 @@
 // Qué toca ahora en la isla: ficha de ayuda y texto del aviso de turno.
-import { h, icon, chip, bagChips, list } from '../../ui/index.js';
+import { h, icon, chip, bagChips } from '../../ui/index.js';
 import { currentPlayer } from '../../../../shared/core/turn.js';
 import { total } from '../../../../shared/core/resources.js';
 import { yieldFor } from '../../../../shared/modes/island/queries.js';
@@ -8,7 +8,6 @@ import { showWinner } from '../../game/dialogs/winner.js';
 /** Ficha de ayuda que corresponde a lo que pasa ahora. */
 export function topic(game) {
   const v = game.view, me = v.you;
-  if (v.phase === 'discard') return v.discards[me] ? 'discard' : 'wait';
   if (v.trade && v.trade.from !== me && v.trade.replies[me] === null) return 'reply';
   if (currentPlayer(v) !== me || v.phase === 'over') return 'wait';
   if (v.phase === 'setup') return v.setup.last === null ? 'setupSettlement' : 'setupRoad';
@@ -32,8 +31,7 @@ export function situation(game, v, btn, { me, cur, name, sum }) {
   } else if (v.phase === 'setup') {
     const road = v.setup.last !== null, n = v.setup.i < v.players.length ? 'primer' : 'segundo';
     text = cur === me ? (road ? 'Tiende un camino' : `Funda tu ${n} poblado`) : `${name} coloca su ${n} ${road ? 'camino' : 'poblado'}`;
-  } else if (v.phase === 'discard') text = v.discards[me] ? `Descarta ${v.discards[me]}` : `Esperando los descartes de ${list(Object.keys(v.discards).map(i => v.players[i].name))}`;
-  else if (cur !== me) text = { roll: `Turno de ${name}`, fate: `${name} saca un ${sum}`, raider: `${name} mueve al Encapuchado`, main: `Turno de ${name}` }[v.phase];
+  } else if (cur !== me) text = { roll: `Turno de ${name}`, fate: `${name} saca un ${sum}`, raider: `${name} mueve al Encapuchado`, main: `Turno de ${name}` }[v.phase];
   else if (v.phase === 'roll') { text = 'Te toca: tira los dados'; extra = [h('button.primary.go', { 'data-k': 'roll', onclick: () => game.do({ type: 'roll' }) }, icon('dice'), 'Tirar los dados')]; }
   else if (v.phase === 'fate') {
     text = `Has sacado un ${sum}`;
@@ -42,5 +40,5 @@ export function situation(game, v, btn, { me, cur, name, sum }) {
   } else if (v.phase === 'raider') text = 'Mueve al Encapuchado';
   else { text = v.trade ? 'Esperando respuestas' : v.turn.wind ? 'Viento a favor: banco a 2:1' : 'Elige qué hacer'; extra = v.trade ? [] : [btn('end', 'Terminar turno', () => game.do({ type: 'endTurn' }))]; }
 
-  return { text, extra, at: { roll: 0, fate: 1, discard: 1, raider: 1, main: 2 }[v.phase], names: ['Dados', 'Resultado', 'Acciones'] };
+  return { text, extra, at: { roll: 0, fate: 1, raider: 1, main: 2 }[v.phase], names: ['Dados', 'Resultado', 'Acciones'] };
 }

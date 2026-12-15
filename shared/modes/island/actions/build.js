@@ -4,7 +4,7 @@ import { must } from '../../../core/errors.js';
 import { say } from '../../../core/log.js';
 import { inMain } from '../../../core/actions.js';
 import { getBoard } from '../board.js';
-import { PIECES, PIECE_NAME, OFFERING_COST, costs, isClassic } from '../constants.js';
+import { PIECES, PIECE_NAME, OFFERING_COST, costs } from '../constants.js';
 import { count, canSettle, canRoad, canUpgrade } from '../queries.js';
 import { pay } from '../economy.js';
 import { updateTitles } from '../titles.js';
@@ -32,7 +32,6 @@ export const buildActions = {
 
   offering(s, p) {
     inMain(s);
-    must(!isClassic(s), 'En la modalidad clásica no hay ofrendas.');
     const n = s.players[p].offerings;
     must(n < OFFERING_COST.length, 'Ya has hecho todas tus ofrendas.');
     pay(s, p, { amber: OFFERING_COST[n] });

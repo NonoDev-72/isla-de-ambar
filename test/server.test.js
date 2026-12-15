@@ -38,7 +38,7 @@ test('dos personas y un bot juegan online una partida completa', async t => {
   b.send({ t: 'start' });
   assert.match((await b.next(m => m.t === 'error')).msg, /creó/);
   a.send({ t: 'addBot' });
-  a.send({ t: 'options', mode: 'classic' });
+  a.send({ t: 'options', mode: 'amber' });
   a.send({ t: 'options', target: 8, turnLimit: 0 });
   await a.next(m => m.t === 'room' && m.seats.length === 3);
 
@@ -47,7 +47,7 @@ test('dos personas y un bot juegan online una partida completa', async t => {
     c.onmsg = m => {
       if (m.t !== 'state') return;
       const v = m.view;
-      assert.equal(v.mode, 'classic');
+      assert.equal(v.mode, 'amber');
       v.players.forEach((p, i) => { if (i !== v.you && v.phase !== 'over') assert.equal(p.hand, undefined); });
       if (v.phase === 'over') { clearTimeout(timer); ok(v.winner); return; }
       // 120 ms entre jugadas para no chocar con el límite de mensajes
@@ -95,4 +95,44 @@ test('mensajes malformados no tiran el servidor', async t => {
   await a.next(m => m.t === 'error');
   a.send({ t: 'chat', text: 'sigo vivo' });
   assert.equal((await a.next(m => m.t === 'chat')).text, 'sigo vivo');
+});
+
+test('sync devuelve el estado actual y ping responde; quien vuelve ve lo mismo que el resto', async t => {
+  const { url } = await setup(t);
+  const a = await new Client(url).ready(), b = await new Client(url).ready();
+  a.send({ t: 'create', name: 'Ana' });
+  const { code } = await a.next(m => m.t === 'seat');
+  b.send({ t: 'join', code, name: 'Beto' });
+  const seatB = await b.next(m => m.t === 'seat');
+  a.send({ t: 'options', turnLimit: 0 });
+  a.send({ t: 'start' });
+  await b.next(m => m.t === 'state');
+
+  b.send({ t: 'ping' });
+  await b.next(m => m.t === 'pong');
+
+  // b pide el estado: recibe la sala y la partida tal como están
+  b.inbox.length = 0;
+  b.send({ t: 'sync' });
+  const room = await b.next(m => m.t === 'room'), now = await b.next(m => m.t === 'state');
+  assert.equal(room.playing, true);
+  assert.equal(now.view.you, 1);
+  assert.equal(now.view.players[0].hand, undefined, 'sync no revela la mano ajena');
+
+  // b pierde la conexión sin avisar y vuelve con su ficha: ve lo mismo que a
+  b.ws.terminate();
+  const b2 = await new Client(url).ready();
+  b2.send({ t: 'rejoin', code, token: seatB.token });
+  const back = await b2.next(m => m.t === 'state');
+  assert.equal(back.view.you, 1);
+  assert.equal(back.view.log.length, now.view.log.length);
+  assert.deepEqual(back.view.turn, now.view.turn);
+  assert.equal(back.view.seed, now.view.seed);
+});
+
+test('sync y ping fuera de una sala se rechazan', async t => {
+  const { url } = await setup(t);
+  const a = await new Client(url).ready();
+  a.send({ t: 'sync' });
+  assert.match((await a.next(m => m.t === 'error')).msg, /ninguna sala/);
 });

@@ -1,23 +1,20 @@
-// El Encapuchado: bloquea una casilla y roba.
+// El Encapuchado: bloquea una casilla y, al llegar, su dueño cobra un tributo del banco.
 
 import { must } from '../../core/errors.js';
-import { RES, total } from '../../core/resources.js';
+import { bag } from '../../core/resources.js';
 import { say } from '../../core/log.js';
-import { targets, victims } from './queries.js';
+import { produces } from './constants.js';
+import { getBoard } from './board.js';
+import { targets } from './queries.js';
+import { grant } from './economy.js';
 
-export function moveRaider(s, p, { tile, victim }, rand) {
+export function moveRaider(s, p, { tile }) {
   const legal = targets(s, p, 'raider');
   if (!legal.length) { s.raider = null; return; }
   must(legal.includes(tile), 'El Encapuchado no puede ir ahí.');
-  const prey = victims(s, p, tile);
-  must(prey.length ? prey.includes(victim) : victim == null, 'Elige a quién robar.');
   s.raider = tile;
   say(s, 'raider', { p, tile });
-  if (prey.length) {
-    const hand = s.players[victim].hand;
-    let k = Math.floor(rand() * total(hand));
-    const res = RES.find(r => (k -= hand[r]) < 0);
-    hand[res]--; s.players[p].hand[res]++;
-    say(s, 'steal', { p, from: victim, res });
-  }
+  const res = produces(s, getBoard(s.seed).tiles[tile]), got = bag();
+  if (res) got[res] = grant(s, p, res, 1);
+  say(s, 'tribute', { p, res, got });
 }

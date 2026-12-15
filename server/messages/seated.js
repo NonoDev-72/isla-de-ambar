@@ -61,5 +61,8 @@ export const seatedMessages = (hub, { speed }) => ({
     const text = typeof m.text === 'string' ? m.text.trim().slice(0, 200) : '';
     if (text) humans(room).forEach(s => send(s.ws, { t: 'chat', from: room.seats.indexOf(seat), text }));
   },
+  ping(room, seat) { send(seat.ws, { t: 'pong' }); },
+  /** El cliente pide el estado actual: así detecta y corrige cualquier desajuste. */
+  sync(room, seat) { hub.tellSeat(room, seat); },
   leave(room, seat, m, ws) { ws.ctx = null; hub.drop(room, seat, { leave: true }); },
 });

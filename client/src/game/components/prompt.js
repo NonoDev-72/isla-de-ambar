@@ -14,7 +14,7 @@ export function renderPrompt(game) {
   const steps = cur === me && at !== undefined && h('ol.steps', names.map((s, i) => h(`li${i < at ? '.done' : i === at ? '.on' : ''}`, i < at ? icon('check') : h('i', String(i + 1)), s)));
   const aid = v.phase !== 'over' && h('div.aid',
     h('button.ghost.small', { 'data-k': 'why', onclick: () => showHelp(game, topic) }, '? Ayuda'),
-    game.mine && !v.trade && !game.mode && v.phase !== 'discard' && v.phase !== 'roll' && h('button.ghost.small', { 'data-k': 'hint', onclick: () => askHint(game) }, icon('bulb'), 'Dame una pista'));
+    game.mine && !v.trade && !game.mode && v.phase !== 'roll' && h('button.ghost.small', { 'data-k': 'hint', onclick: () => askHint(game) }, icon('bulb'), 'Dame una pista'));
   game.el.prompt.classList.toggle('mine', game.mine);
   game.el.prompt.replaceChildren(...[steps,
     h('p.now', sum && v.phase === 'main' && !game.variant.noSum && h('span.sum', { title: `Dados: ${v.dice.v.join(' + ')}` }, String(sum)), text, h('span.clock')),

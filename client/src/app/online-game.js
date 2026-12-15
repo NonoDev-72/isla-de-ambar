@@ -23,7 +23,7 @@ export function connect(first, seat = null) {
         ctx.game = createGameScreen(m.view.mode, {
           root: app, scene, colors: i => ctx.room.seats[i].color,
           seatNote: i => ctx.room.seats[i].kind === 'bot' ? 'bot' : ctx.room.seats[i].online ? '' : 'ausente',
-          act: (p, action) => ctx.net.send({ t: 'act', action }),
+          act: (p, action) => { if (!ctx.net.send({ t: 'act', action })) toast('Sin conexión: tu jugada no se ha enviado. Reconectando…', 'bad'); },
           onChat: text => ctx.net.send({ t: 'chat', text }),
           onExit: force => force ? leave() : dialog('¿Salir de la partida?', close => [h('p', 'Un bot seguirá por ti y no podrás volver a tu asiento.'), h('div.acts', h('button.primary', { onclick: () => { close(); leave(); } }, 'Salir'), h('button', { onclick: close }, 'Seguir jugando'))]),
           onAgain: room.you === room.host ? () => ctx.net.send({ t: 'again' }) : null,

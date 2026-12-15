@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, applyAction, viewFor, waitingFor, targets, score, total, RES, COST, getBoard, RuleError, routeLength, bankRate } from '../shared/modes/island/engine.js';
+import { createGame, applyAction, viewFor, waitingFor, targets, score, total, RES, TERRAIN_RES, COST, getBoard, RuleError, routeLength, bankRate } from '../shared/modes/island/engine.js';
 import { botAction } from '../shared/modes/island/bot/index.js';
 import { seeded } from '../shared/core/random.js';
 
@@ -8,7 +8,6 @@ const TOTALS = { wood: 20, clay: 20, wool: 20, grain: 20, ore: 20, amber: 16 };
 
 function checkInvariants(s) {
   for (const r of RES) {
-    if (s.mode === 'classic' && r === 'amber') continue;
     assert.equal(s.bank[r] + s.players.reduce((n, p) => n + p.hand[r], 0), TOTALS[r], `conservación de ${r}`);
     assert.ok(s.bank[r] >= 0 && s.players.every(p => p.hand[r] >= 0), `sin negativos de ${r}`);
   }
@@ -62,19 +61,6 @@ test('las partidas entre bots siempre terminan con ganador', () => {
   console.log('turnos (mín/mediana/máx):', turns[0], turns[30], turns.at(-1));
 });
 
-test('modalidad clásica: termina y nunca aparece ámbar', () => {
-  const turns = [];
-  for (let i = 1; i <= 40; i++) {
-    const s = play(2 + i % 3, i, 'normal', 'classic');
-    assert.equal(s.phase, 'over', `semilla ${i}`);
-    assert.equal(s.target, 10);
-    assert.ok(s.players.every(p => p.hand.amber === 0 && p.offerings === 0 && !p.cards.some(c => c.type === 'tide')));
-    turns.push(s.turn.n);
-  }
-  turns.sort((a, b) => a - b);
-  console.log('clásica, turnos (mín/mediana/máx):', turns[0], turns[20], turns.at(-1));
-});
-
 test('solo actúa quien tiene el turno y en su fase', () => {
   const { s, p } = midGame({ wood: 5 });
   denied(() => applyAction(s, (p + 1) % 3, { type: 'endTurn' }), /turno/);
@@ -107,16 +93,20 @@ test('pulir el destino cuesta 1 de ámbar y cambia un dado', () => {
   assert.equal(f.players[p].hand.amber, 0);
 });
 
-test('con un 7, quien pasa de 8 recursos baja a 6', () => {
+test('con un 7 nadie descarta ni roba: quien mueve al Encapuchado cobra un tributo', () => {
   const { s, p } = midGame({ wood: 10 });
   s.phase = 'roll';
   const vals = [0, 0.99];
   const r = applyAction(s, p, { type: 'roll' }, () => vals.shift());
-  assert.equal(r.phase, 'discard');
-  assert.equal(r.discards[p], 4);
-  denied(() => applyAction(r, p, { type: 'discard', give: { wood: 3 } }));
-  denied(() => applyAction(r, p, { type: 'discard', give: { wood: 5, clay: -1 } }));
-  assert.equal(applyAction(r, p, { type: 'discard', give: { wood: 4 } }).phase, 'raider');
+  assert.equal(r.phase, 'raider');
+  assert.equal(r.players[p].hand.wood, 10, 'no se descarta nada aunque se lleven muchos recursos');
+  const b = getBoard(r.seed), tile = targets(r, p, 'raider')[0], res = TERRAIN_RES[b.tiles[tile].terrain];
+  const m = applyAction(r, p, { type: 'raider', tile });
+  assert.equal(m.phase, 'main');
+  assert.equal(m.raider, tile);
+  assert.equal(m.players[p].hand[res], r.players[p].hand[res] + 1, 'cobra 1 del recurso de la casilla');
+  assert.ok(m.players.every((x, i) => i === p || total(x.hand) === total(r.players[i].hand)), 'a los demás no se les quita nada');
+  assert.ok(!m.log.some(e => e.t === 'steal' || e.t === 'discard'));
 });
 
 test('comercio: aceptar, cerrar y no poder ofrecer lo que no tienes', () => {
@@ -160,8 +150,7 @@ test('una carta no se juega el turno en que se compra', () => {
   denied(() => applyAction(t, p, { type: 'playCard', card: 'tide' }));
   t.players[p].cards[0].turn = 0;
   assert.equal(applyAction(t, p, { type: 'playCard', card: 'tide' }).players[p].hand.amber, 2);
-  t.players[p].cards[0].type = 'relic';
-  denied(() => applyAction(t, p, { type: 'playCard', card: 'relic' }));
+  denied(() => applyAction(t, p, { type: 'playCard', card: 'nada' }));
 });
 
 test('un poblado rival corta la ruta', () => {
@@ -180,14 +169,10 @@ test('un poblado rival corta la ruta', () => {
 test('la vista no revela manos, cartas ni mazo ajenos', () => {
   const { s, p } = midGame({ wood: 3 });
   const q = (p + 1) % 3;
-  s.players[p].cards.push({ type: 'relic', turn: 0 });
-  s.log.push({ id: 999, t: 'steal', p, from: (p + 2) % 3, res: 'wood' });
   const v = viewFor(s, q);
   assert.equal(v.players[p].hand, undefined);
   assert.equal(v.players[p].cards, undefined);
   assert.equal(v.players[p].handCount, 3);
-  assert.equal(v.players[p].points, score(s, p) - 1);
+  assert.equal(v.players[p].points, score(s, p));
   assert.equal(typeof v.deck, 'number');
-  assert.equal(v.log.at(-1).res, undefined);
-  assert.equal(viewFor(s, p).log.at(-1).res, 'wood');
 });

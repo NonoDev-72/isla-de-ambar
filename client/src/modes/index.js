@@ -3,6 +3,6 @@
 import { island } from './island/index.js';
 import { tides } from './tides/index.js';
 
-const VARIANTS = { classic: island, amber: island, tides };
+const VARIANTS = { amber: island, tides };
 
 export const variantFor = mode => VARIANTS[mode] ?? island;

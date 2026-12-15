@@ -4,7 +4,7 @@
 import { waitingFor } from './core/turn.js';
 import { rulesFor } from './modes/index.js';
 
-const PACE = { roll: 700, fate: 1900, setup: 650, reply: 800, endTurn: 900, main: 1000, raider: 1500, discard: 900 };
+const PACE = { roll: 700, fate: 1900, setup: 650, reply: 800, endTurn: 900, main: 1000, raider: 1500 };
 
 export class Table {
   /**

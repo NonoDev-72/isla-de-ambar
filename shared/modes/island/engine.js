@@ -25,25 +25,25 @@ export * from './queries.js';
 
 export function createGame({ players, seed, mode = 'amber', target = MODES[mode].target, rand = Math.random }) {
   must(players.length >= 2 && players.length <= 4, 'Se juega de 2 a 4 personas.');
-  const classic = mode === 'classic', n = players.length, first = Math.floor(rand() * n);
+  const n = players.length, first = Math.floor(rand() * n);
   const round = [...Array(n)].map((_, i) => (first + i) % n);
   return {
     seed, mode, target,
-    players: players.map(name => ({ name, hand: { ...bag(), amber: classic ? 0 : 1 }, cards: [], lookouts: 0, offerings: 0 })),
-    bank: { ...BANK, amber: classic ? 0 : BANK.amber - n },
-    deck: shuffle(Object.entries(CARDS).filter(([k]) => !classic || k !== 'tide').flatMap(([k, c]) => Array(c.n).fill(k)), rand),
+    players: players.map(name => ({ name, hand: { ...bag(), amber: 1 }, cards: [], offerings: 0 })),
+    bank: { ...BANK, amber: BANK.amber - n },
+    deck: shuffle(Object.entries(CARDS).flatMap(([k, c]) => Array(c.n).fill(k)), rand),
     buildings: {}, roads: {},
     raider: null, // null = en la laguna
-    route: null, guard: null,
+    route: null,
     phase: 'setup', setup: { order: [...round, ...[...round].reverse()], i: 0, last: null },
     turn: { p: first, n: 0 },
-    dice: null, discards: {}, trade: null, winner: null,
+    dice: null, trade: null, winner: null,
     log: [], seq: 0,
   };
 }
 
 export const applyAction = makeApplyAction({
-  actions: ACTIONS, offTurn: ['discard', 'reply'], score,
+  actions: ACTIONS, offTurn: ['reply'], score,
   prepare: a => a.type === 'build' ? { type: a.piece, at: a.at } : a,
 });
 
@@ -54,10 +54,9 @@ export function viewFor(s, p) {
   v.players.forEach((pl, i) => {
     pl.handCount = total(pl.hand); pl.cardCount = pl.cards.length;
     if (i !== p && !over) { delete pl.hand; delete pl.cards; }
-    pl.points = score(s, i, { hidden: over || i === p });
+    pl.points = score(s, i);
     pl.route = routeLength(s, i);
   });
-  for (const e of v.log) if (e.t === 'steal' && e.p !== p && e.from !== p) delete e.res;
   v.you = p;
   return v;
 }
