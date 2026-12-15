@@ -1,15 +1,16 @@
 // Sirve la web compilada (dist/) y la comprobación de salud para el despliegue.
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.json': 'application/json' };
-const decodeSafe = s => { try { return decodeURIComponent(s); } catch { return null; } };
+const MIME: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.json': 'application/json' };
+const decodeSafe = (s: string): string | null => { try { return decodeURIComponent(s); } catch { return null; } };
 
-export function createHttpHandler(dist) {
-  return async (req, res) => {
-    const path = decodeSafe(new URL(req.url, 'http://x').pathname);
+export function createHttpHandler(dist: string) {
+  return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
+    const path = decodeSafe(new URL(req.url ?? '/', 'http://x').pathname);
     if (path === '/salud') { res.end('ok'); return; }
-    if (!['GET', 'HEAD'].includes(req.method) || path === null) { res.writeHead(400).end(); return; }
+    if (!['GET', 'HEAD'].includes(req.method ?? '') || path === null) { res.writeHead(400).end(); return; }
     const file = normalize(join(dist, path === '/' ? 'index.html' : path));
     if (!file.startsWith(dist + sep)) { res.writeHead(403).end(); return; }
     try {

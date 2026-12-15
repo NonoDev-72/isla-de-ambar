@@ -1,16 +1,16 @@
 // Servidor de partidas online. Es la única autoridad: los clientes envían intenciones
 // y reciben solo lo que su asiento puede ver. También sirve la web compilada (dist/).
 //
-//   http.js      web estática y /salud        rooms.js     salas, asientos y reconexión
-//   sockets.js   WebSocket y límites          messages/    qué hace cada mensaje del protocolo
+//   http.ts      web estática y /salud        rooms.ts     salas, asientos y reconexión
+//   sockets.ts   WebSocket y límites          messages/    qué hace cada mensaje del protocolo
 
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
-import { createHttpHandler } from './http.js';
-import { createRooms } from './rooms.js';
-import { lobbyMessages } from './messages/lobby.js';
-import { seatedMessages } from './messages/seated.js';
-import { attachSockets } from './sockets.js';
+import { createHttpHandler } from './http.ts';
+import { createRooms } from './rooms.ts';
+import { lobbyMessages } from './messages/lobby.ts';
+import { seatedMessages } from './messages/seated.ts';
+import { attachSockets } from './sockets.ts';
 
 const DIST = fileURLToPath(new URL('../dist', import.meta.url));
 const AWAY_MS = 20_000;
