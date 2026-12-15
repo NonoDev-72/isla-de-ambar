@@ -6,9 +6,9 @@ import { Chip } from '../../ui/Chip.tsx';
 import type { Game } from '../controller.ts';
 import { Steppers } from './Steppers.tsx';
 
-function Trade({ game, close }: { game: Game; close: () => void }) {
+function Trade({ game, close, start }: { game: Game; close: () => void; start: 'bank' | 'players' }) {
   const v = game.view, rate = (r: Res) => game.variant.rate(game, r);
-  const [tab, setTab] = useState<'bank' | 'players'>('bank');
+  const [tab, setTab] = useState<'bank' | 'players'>(start);
   const [from, setFrom] = useState<Res | null>(RES.find(r => game.hand[r] >= rate(r)) ?? null);
   const [to, setTo] = useState<Res | null>(null);
   const [give] = useState(emptyBag), [want] = useState(emptyBag), [, redraw] = useState(0);
@@ -43,6 +43,6 @@ function Trade({ game, close }: { game: Game; close: () => void }) {
   );
 }
 
-export function showTrade(game: Game) {
-  game.open('Comerciar', close => <Trade game={game} close={close} />, { cls: 'wide' });
+export function showTrade(game: Game, start: 'bank' | 'players' = 'bank') {
+  game.open('Comerciar', close => <Trade game={game} close={close} start={start} />, { cls: 'wide' });
 }
