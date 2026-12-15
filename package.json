@@ -1,6 +1,24 @@
 {
   "name": "isla-de-ambar",
   "version": "1.0.0",
+  "description": "Juego de mesa 3D para navegador, de 2 a 4 personas, online o contra bots.",
+  "license": "MIT",
+  "author": "NonoDev-72",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NonoDev-72/isla-de-ambar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NonoDev-72/isla-de-ambar/issues"
+  },
+  "homepage": "https://github.com/NonoDev-72/isla-de-ambar#readme",
+  "keywords": [
+    "juego-de-mesa",
+    "three.js",
+    "react",
+    "typescript",
+    "websocket"
+  ],
   "private": true,
   "type": "module",
   "scripts": {
