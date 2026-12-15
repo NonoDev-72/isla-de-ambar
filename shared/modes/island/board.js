@@ -4,7 +4,9 @@
 // Forma propia: una laguna central rodeada de tierra de contorno irregular.
 // Las coordenadas de vértice son enteras: x_mundo = X·√3/2, z_mundo = Z/2.
 
-export const DIRS = [[0, 1], [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1]]; // vecino al otro lado del lado i
+import { DIRS } from '../../core/hex.js';
+import { seeded, shuffle } from '../../core/random.js';
+
 const CX = [0, 1, 1, 0, -1, -1];
 const CZ = [2, 1, -1, -2, -1, 1];
 const LAND = 20;
@@ -13,25 +15,6 @@ const NUMBER_BAG = [2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 8, 8, 9, 9, 10, 10, 10, 11, 11
 const HARBORS = ['wood', 'clay', 'wool', 'grain', 'ore', null, null, null];
 
 export const PIPS = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1 };
-
-export function seeded(seed) {
-  let a = (seed ^ 0x9e3779b9) >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-export function shuffle(list, rand) {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 const key = (q, r) => `${q},${r}`;
 const dist = (q, r) => Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r));

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, applyAction, viewFor, targets, NEAR, score, BUILD, boardings } from '../shared/tides.js';
-import { botAction } from '../shared/tides-bot.js';
-import { waitingFor, total, RES, RuleError } from '../shared/engine.js';
-import { seeded } from '../shared/board.js';
+import { createGame, applyAction, viewFor, targets, NEAR, score, BUILD, boardings } from '../shared/modes/tides/engine.js';
+import { botAction } from '../shared/modes/tides/bot/index.js';
+import { waitingFor, RES, RuleError } from '../shared/modes/island/engine.js';
+import { seeded } from '../shared/core/random.js';
 
 function run(n, seed, stop = () => false, level) {
   const rand = seeded(seed); let s = createGame({ players: [...'ABCD'].slice(0, n), seed, rand }), i = 0;
