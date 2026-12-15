@@ -15,6 +15,7 @@ export function logLine(game: Game, e: LogEvent, v: View): Line | null {
   const lines: Record<string, () => ReactNode[] | null> = {
     gain: () => [N(e.p), ' recibe ', <BagChips bag={e.got} />],
     bankTrade: () => [N(e.p), ' cambia con el banco ', <Chip res={e.give} n={e.n} />, ' por ', <Chip res={e.want} n={1} />],
+    tradeRefused: () => ['Nadie acepta el trato de ', N(e.p), '. No le quedan más ofertas.'],
     offer: () => [N(e.p), ' ofrece ', <BagChips bag={e.give} />, ' por ', <BagChips bag={e.want} />],
     trade: () => [N(e.p), ' cierra un trato con ', N(e.with)],
     win: () => [N(e.p), ' gana la partida'],

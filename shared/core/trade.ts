@@ -29,6 +29,11 @@ export const tradeActions: ActionTable<GameState> = {
     const yes = a.yes === true;
     if (yes) must(covers(s.players[p].hand, s.trade.want), 'No tienes lo que pide.');
     s.trade.replies[p] = yes;
+    // Con la última oferta del turno no hay otro intento: si nadie acepta, se cierra sola.
+    if ((s.turn.offers ?? 0) >= MAX_OFFERS && Object.values(s.trade.replies).every(r => r === false)) {
+      say(s, 'tradeRefused', { p: s.trade.from });
+      s.trade = null;
+    }
   },
 
   closeTrade(s, p, a) {
