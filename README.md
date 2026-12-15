@@ -21,8 +21,7 @@ Hace falta Node 22.18 o superior: ejecuta los archivos `.ts` directamente, sin c
 1. Crea una **Application** y conéctala a este repositorio, rama `main`.
 2. En **Build Type** elige `Dockerfile` (ruta `Dockerfile`, contexto `.`).
 3. En **Domains** añade tu dominio con puerto del contenedor `8787` y HTTPS con Let's Encrypt. Los WebSockets (`/ws`) funcionan sin configuración extra.
-4. En **Environment** añade los datos del aviso legal (mira «Aspectos legales» más abajo).
-5. Pulsa **Deploy**.
+4. Pulsa **Deploy**.
 
 No necesita volúmenes ni base de datos. Usa **una sola réplica**: las salas viven en la memoria del proceso, y cada despliegue las reinicia.
 
@@ -97,19 +96,11 @@ Las salas online viven en memoria: si se reinicia el servidor, se pierden.
 
 ## Aspectos legales
 
-El juego sirve tres páginas: `/aviso-legal` (LSSI), `/privacidad` (RGPD) y `/licencias.txt` (licencias propias y de terceros), enlazadas desde la pantalla de inicio. Los datos de quien publica se leen de variables de entorno para no dejarlos en el repositorio:
+El juego sirve tres páginas, enlazadas desde la pantalla de inicio: `/aviso-legal`, `/privacidad` y `/licencias.txt` (licencias propias y de terceros). Es un proyecto personal sin fines comerciales, así que no muestran datos de quien lo publica. Si quieres dar un correo de contacto (puede ser genérico), ponlo en la variable opcional `CONTACT_EMAIL`; si no, se enlaza a las incidencias de GitHub.
 
-| Variable | Qué poner |
-|---|---|
-| `LEGAL_TITULAR` | Nombre y apellidos o razón social |
-| `LEGAL_NIF` | NIF o CIF |
-| `LEGAL_DOMICILIO` | Dirección postal |
-| `LEGAL_EMAIL` | Correo de contacto y para ejercer derechos de privacidad |
-| `LEGAL_HOSTING` | Opcional: proveedor de alojamiento y país del servidor |
+`licencias.txt` se genera en cada `npm run build` con `scripts/licenses.mjs`; si añades una dependencia que acabe en el navegador, añádela a su lista.
 
-Si falta alguna, la página lo marca como pendiente y el servidor avisa al arrancar. `licencias.txt` se genera en cada `npm run build` con `scripts/licenses.mjs`; si añades una dependencia que acabe en el navegador, añádela a su lista.
-
-El juego no usa cookies ni analítica, y las fuentes se sirven desde el propio servidor. Lo que guarda en el navegador (`localStorage`/`sessionStorage`) es solo lo necesario para funcionar, así que no hace falta banner de cookies. Si algún día añades analítica, publicidad o recursos de otros dominios, habrá que revisar la privacidad y pedir consentimiento.
+El juego no usa cookies ni analítica, y las fuentes se sirven desde el propio servidor. Lo que guarda en el navegador (`localStorage`/`sessionStorage`) es solo lo necesario para funcionar, así que no hace falta banner de cookies. Si algún día añades anuncios, donaciones, analítica o recursos de otros dominios, habrá que revisar el aviso legal y la privacidad.
 
 ## Licencia
 

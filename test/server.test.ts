@@ -147,26 +147,23 @@ test('sync y ping fuera de una sala se rechazan', async t => {
   assert.match((await a.next(m => m.t === 'error')).msg, /ninguna sala/);
 });
 
-test('sirve el aviso legal y la privacidad con los datos del entorno, escapados', async () => {
+test('sirve el aviso legal y la privacidad sin datos personales, con contacto opcional escapado', async () => {
   const { createHttpHandler } = await import('../server/http.ts');
   const { default: http } = await import('node:http');
-  const env = { LEGAL_TITULAR: 'Ana <Prueba>', LEGAL_NIF: '00000000T', LEGAL_DOMICILIO: 'Calle Falsa 1', LEGAL_EMAIL: 'hola@example.com' };
-  const server = http.createServer(createHttpHandler('/nada', env)).listen(0, '127.0.0.1');
+  const server = http.createServer(createHttpHandler('/nada', { CONTACT_EMAIL: 'hola<x>@example.com' })).listen(0, '127.0.0.1');
   await once(server, 'listening');
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   try {
     const aviso = await (await fetch(`${base}/aviso-legal`)).text();
-    assert.match(aviso, /Ana &#60;Prueba&#62;/);
-    assert.match(aviso, /00000000T/);
-    assert.doesNotMatch(aviso, /pendiente de completar/);
+    assert.match(aviso, /proyecto personal/);
+    assert.match(aviso, /hola&#60;x&#62;@example\.com/);
     const priv = await fetch(`${base}/privacidad`);
     assert.equal(priv.status, 200);
-    assert.match(await priv.text(), /hola@example\.com/);
+    assert.match(await priv.text(), /no guarda datos personales/);
   } finally { server.close(); }
 });
 
-test('el aviso legal marca lo que falta si no hay datos', async () => {
-  const { legalNotice, missingLegal } = await import('../server/legal.ts');
-  assert.match(legalNotice({}), /pendiente de completar/);
-  assert.deepEqual(missingLegal({ LEGAL_TITULAR: 'X', LEGAL_EMAIL: ' ' }), ['LEGAL_NIF', 'LEGAL_DOMICILIO', 'LEGAL_EMAIL']);
+test('sin correo de contacto, enlaza a las incidencias del repositorio', async () => {
+  const { legalNotice } = await import('../server/legal.ts');
+  assert.match(legalNotice({}), /github\.com\/NonoDev-72\/isla-de-ambar\/issues/);
 });
