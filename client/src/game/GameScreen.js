@@ -14,6 +14,9 @@ import { setTip, placeTip } from './components/tooltip.js';
 import { effect } from './components/effects.js';
 import { showWinner } from './dialogs/winner.js';
 
+/** Huella del estado sin el plazo, que cambia solo; sirve para ignorar reenvíos idénticos. */
+const fingerprint = v => JSON.stringify({ ...v, deadline: 0 });
+
 export class GameScreen {
   /**
    * opts: { root, scene, act(p, acción), colors, hotseat, seatNote, online, onExit, onAgain, onChat }
@@ -22,7 +25,7 @@ export class GameScreen {
   constructor(opts, variant) {
     Object.assign(this, opts);
     this.variant = variant;
-    this.view = null; this.seen = 0; this.queue = []; this.busy = false; this.mode = null;
+    this.view = null; this.seen = 0; this.latest = 0; this.shown = ''; this.queue = []; this.busy = false; this.mode = null;
     this.chatOpen = innerWidth > 1100; this.unread = 0; this.offset = 0;
     this.guide = localStorage.getItem('ambar.guia') !== '0'; this.hint = null; this.tipFor = null;
     this.build();
@@ -57,6 +60,10 @@ export class GameScreen {
   // ---------------------------------------------------------------- llegada de estados
   push(view, now) {
     if (now) this.offset = now - Date.now();
+    const id = view.log.at(-1)?.id ?? 0, same = this.view && view.seed === this.view.seed;
+    if (same && id < this.latest) return; // llegó fuera de orden: ya se ha visto algo más reciente
+    if (same && id === this.latest && !this.queue.length && this.view.you === view.you && fingerprint(view) === this.shown) { this.view.deadline = view.deadline; return; } // nada ha cambiado
+    this.latest = id;
     this.queue.push(view);
     this.drain();
   }
@@ -81,7 +88,7 @@ export class GameScreen {
       }
       writeLog(this, e, v);
     }
-    this.view = v; this.hint = null;
+    this.view = v; this.hint = null; this.shown = fingerprint(v);
     if (news.some(e => e.t === 'turn' || e.t === 'roll') && v.phase !== 'raider') this.mode = null;
     this.syncBoard(v);
     this.render();
@@ -103,7 +110,7 @@ export class GameScreen {
 
   render() {
     const key = document.activeElement?.dataset?.k;
-    renderPlayers(this); renderPrompt(this); renderOffer(this); renderDock(this); this.variant.renderTargets(this); this.variant.forced?.(this);
+    renderPlayers(this); renderPrompt(this); renderOffer(this); renderDock(this); this.variant.renderTargets(this);
     if (key) this.root.querySelector(`[data-k="${key}"]`)?.focus({ preventScroll: true });
     if (this.view.phase === 'over' && !this.winModal) showWinner(this);
   }

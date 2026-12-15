@@ -20,6 +20,11 @@ export function createRooms({ awayMs }) {
     };
   }
   const tellRoom = room => humans(room).forEach(s => send(s.ws, roomInfo(room, s)));
+  /** Estado actual de la sala (y de la partida, si la hay) solo para este asiento. */
+  const tellSeat = (room, seat) => {
+    send(seat.ws, roomInfo(room, seat));
+    if (room.table) send(seat.ws, { t: 'state', now: Date.now(), view: room.table.view(room.seats.indexOf(seat)) });
+  };
   const tellState = room => humans(room).forEach(s => send(s.ws, { t: 'state', now: Date.now(), view: room.table.view(room.seats.indexOf(s)) }));
 
   function newCode() {
@@ -77,5 +82,5 @@ export function createRooms({ awayMs }) {
     rooms.delete(room.code);
   }
 
-  return { rooms, tellRoom, tellState, newCode, freeColor, sit, attach, drop, closeRoom, closeAll: () => [...rooms.values()].forEach(closeRoom) };
+  return { rooms, tellRoom, tellSeat, tellState, newCode, freeColor, sit, attach, drop, closeRoom, closeAll: () => [...rooms.values()].forEach(closeRoom) };
 }

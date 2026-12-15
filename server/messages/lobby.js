@@ -24,6 +24,6 @@ export const lobbyMessages = hub => ({
     if (!seat) { send(ws, { t: 'gone' }); return; }
     hub.attach(room, seat, ws);
     hub.tellRoom(room);
-    if (room.table) send(ws, { t: 'state', now: Date.now(), view: room.table.view(room.seats.indexOf(seat)) });
+    hub.tellSeat(room, seat);
   },
 });
