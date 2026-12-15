@@ -1,22 +1,4 @@
-import { RES_NAME } from '../../shared/engine.js';
-
-/** h('button.primary', { onclick }, 'Texto', nodo…). El texto nunca se interpreta como HTML. */
-export function h(spec, props, ...kids) {
-  const [tag, ...cls] = spec.split('.');
-  const el = document.createElement(tag || 'div');
-  if (cls.length) el.className = cls.join(' ');
-  if (props && (props.nodeType || typeof props !== 'object' || Array.isArray(props))) { kids.unshift(props); props = null; }
-  for (const [k, v] of Object.entries(props ?? {})) {
-    if (v === undefined || v === null || v === false) continue;
-    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
-    else if (k === 'style') for (const [p, x] of Object.entries(v)) el.style.setProperty(p, x);
-    else if (k in el && typeof v !== 'string') el[k] = v;
-    else if (k === 'value') el.value = v;
-    else el.setAttribute(k, v === true ? '' : v);
-  }
-  el.append(...kids.flat(Infinity).filter(k => k !== null && k !== undefined && k !== false));
-  return el;
-}
+// Iconos SVG en una cuadrícula de 24 px. Para añadir uno: su trazado en PATHS.
 
 export const PATHS = {
   wood: 'M12 1 5 10h3l-4 7h6v5h4v-5h6l-4-7h3z',
@@ -67,29 +49,4 @@ export function icon(name, cls = '') {
   p.setAttribute('d', PATHS[name]); p.setAttribute('fill-rule', 'evenodd');
   svg.append(p);
   return svg;
-}
-
-/** Ficha de recurso con cantidad opcional. */
-export const chip = (res, n) => h(`span.chip.r-${res}`, { title: RES_NAME[res], 'aria-label': `${n ?? ''} ${RES_NAME[res]}` }, icon(res), n !== undefined && h('b', String(n)));
-export const bagChips = bag => Object.entries(bag).filter(([, n]) => n).map(([r, n]) => chip(r, n));
-
-export function toast(text, kind = '') {
-  const el = h(`div.toast${kind ? '.' + kind : ''}`, text);
-  const box = document.getElementById('toasts');
-  box.append(el);
-  while (box.children.length > 3) box.firstChild.remove();
-  setTimeout(() => el.remove(), 3800);
-}
-
-/** Abre un <dialog>. `build(cerrar)` devuelve el contenido. */
-export function dialog(title, build, { closable = true, cls = '', onclose } = {}) {
-  const d = h(`dialog${cls ? '.' + cls : ''}`, { 'aria-label': title });
-  const close = () => { if (d.open) d.close(); };
-  d.append(h('header', h('h2', title), closable && h('button.ghost.small', { onclick: close }, 'Cerrar')), h('div.body', build(close)));
-  d.addEventListener('cancel', e => { if (!closable) e.preventDefault(); });
-  d.addEventListener('close', () => { d.remove(); onclose?.(); });
-  if (closable) d.addEventListener('click', e => { if (e.target === d) close(); });
-  document.body.append(d);
-  d.showModal();
-  return { el: d, close };
 }
