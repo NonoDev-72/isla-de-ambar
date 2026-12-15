@@ -1,6 +1,6 @@
 // Aviso de turno: qué toca ahora, los pasos, la ayuda, la pista y el reloj.
 import { h, icon } from '../../ui/index.js';
-import { currentPlayer } from '../../../../shared/core/turn.js';
+import { currentPlayer } from '../../../../shared/core/turn.ts';
 import { showHelp } from '../dialogs/help.js';
 import { askHint } from '../hints.js';
 

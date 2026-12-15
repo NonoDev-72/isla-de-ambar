@@ -1,6 +1,6 @@
 // Comerciar: con el banco y los muelles, o con la mesa.
 import { h, chip } from '../../ui/index.js';
-import { RES, RES_NAME, bag as emptyBag, total } from '../../../../shared/core/resources.js';
+import { RES, RES_NAME, bag as emptyBag, total } from '../../../../shared/core/resources.ts';
 import { steppers } from './steppers.js';
 
 export function showTrade(game) {

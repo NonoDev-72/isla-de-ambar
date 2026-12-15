@@ -1,9 +1,9 @@
 // Para qué sirve cada recurso y cómo conseguirlo en esta partida.
 import { h, icon, chip, list } from '../../ui/index.js';
-import { RES, RES_NAME, TERRAIN_RES } from '../../../../shared/core/resources.js';
-import { getBoard } from '../../../../shared/modes/island/board.js';
-import { costs, PIECE_NAME } from '../../../../shared/modes/island/constants.js';
-import { bankRate } from '../../../../shared/modes/island/queries.js';
+import { RES, RES_NAME, TERRAIN_RES } from '../../../../shared/core/resources.ts';
+import { getBoard } from '../../../../shared/modes/island/board.ts';
+import { costs, PIECE_NAME } from '../../../../shared/modes/island/constants.ts';
+import { bankRate } from '../../../../shared/modes/island/queries.ts';
 import { TERRAIN_INFO } from '../../assets3d/index.js';
 
 const low = r => RES_NAME[r].toLowerCase();

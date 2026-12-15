@@ -1,6 +1,6 @@
 // Oferta de comercio abierta sobre la mesa: la propia o la que te hacen.
 import { h, icon, bagChips } from '../../ui/index.js';
-import { covers } from '../../../../shared/core/resources.js';
+import { covers } from '../../../../shared/core/resources.ts';
 
 export function renderOffer(game) {
   const v = game.view, t = v.trade, box = game.el.table;

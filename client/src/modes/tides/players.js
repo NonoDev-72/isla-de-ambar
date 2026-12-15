@@ -1,7 +1,7 @@
 // Marcadores, ficha y desglose final de cada jugador del mar.
 import { h, icon } from '../../ui/index.js';
-import { BUILD, ORDER_POINTS, HEAVY } from '../../../../shared/modes/tides/constants.js';
-import { pieces } from '../../../../shared/modes/tides/queries.js';
+import { BUILD, ORDER_POINTS, HEAVY } from '../../../../shared/modes/tides/constants.ts';
+import { pieces } from '../../../../shared/modes/tides/queries.ts';
 import { EFFECT } from './text.js';
 
 export const stats = (game, p, i, v) => [

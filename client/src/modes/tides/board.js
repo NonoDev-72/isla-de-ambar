@@ -1,6 +1,6 @@
 // Archipiélago: sincroniza la escena y anima lo que producen las casillas de la tirada.
-import { currentPlayer } from '../../../../shared/core/turn.js';
-import { resAt } from '../../../../shared/modes/tides/queries.js';
+import { currentPlayer } from '../../../../shared/core/turn.ts';
+import { resAt } from '../../../../shared/modes/tides/queries.ts';
 import { flyResource, skipMotion } from '../../game/components/effects.js';
 
 export function syncBoard(game, v) {

@@ -1,8 +1,8 @@
 // Para qué sirve cada recurso y cómo conseguirlo en el mar.
 import { h, icon, chip, list } from '../../ui/index.js';
-import { RES_NAME, TERRAIN_RES } from '../../../../shared/core/resources.js';
-import { BUILD } from '../../../../shared/modes/tides/constants.js';
-import { resAt, bankRate } from '../../../../shared/modes/tides/queries.js';
+import { RES_NAME, TERRAIN_RES } from '../../../../shared/core/resources.ts';
+import { BUILD } from '../../../../shared/modes/tides/constants.ts';
+import { resAt, bankRate } from '../../../../shared/modes/tides/queries.ts';
 import { TERRAIN_INFO } from '../../assets3d/index.js';
 
 const low = r => RES_NAME[r].toLowerCase();

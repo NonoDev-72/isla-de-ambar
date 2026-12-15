@@ -1,10 +1,10 @@
 // Modalidad «Mareas y Corsarios».
 // Un objeto con todo lo que GameScreen necesita saber de ella (ver modes/README.md).
 import { dialog } from '../../ui/index.js';
-import { RES } from '../../../../shared/core/resources.js';
-import { BUILD } from '../../../../shared/modes/tides/constants.js';
-import { bankRate } from '../../../../shared/modes/tides/queries.js';
-import { botAction } from '../../../../shared/modes/tides/bot/index.js';
+import { RES } from '../../../../shared/core/resources.ts';
+import { BUILD } from '../../../../shared/modes/tides/constants.ts';
+import { bankRate } from '../../../../shared/modes/tides/queries.ts';
+import { botAction } from '../../../../shared/modes/tides/bot/index.ts';
 import { HELP } from './help.js';
 import { showTidesRules, buildTable } from './rules.js';
 import { syncBoard, detach, reap } from './board.js';

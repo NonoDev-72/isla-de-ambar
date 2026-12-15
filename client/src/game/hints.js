@@ -1,5 +1,5 @@
 // «Dame una pista»: el bot propone una jugada y la guía la explica.
-import { RES, RES_NAME } from '../../../shared/core/resources.js';
+import { RES, RES_NAME } from '../../../shared/core/resources.ts';
 
 const low = r => RES_NAME[r].toLowerCase();
 const LABELS = { endTurn: 'Terminar turno', place: 'Colocar aquí', sail: 'Navegar aquí' };

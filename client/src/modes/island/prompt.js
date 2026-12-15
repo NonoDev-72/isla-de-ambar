@@ -1,8 +1,8 @@
 // Qué toca ahora en la isla: ficha de ayuda y texto del aviso de turno.
 import { h, icon, chip, bagChips } from '../../ui/index.js';
-import { currentPlayer } from '../../../../shared/core/turn.js';
-import { total } from '../../../../shared/core/resources.js';
-import { yieldFor } from '../../../../shared/modes/island/queries.js';
+import { currentPlayer } from '../../../../shared/core/turn.ts';
+import { total } from '../../../../shared/core/resources.ts';
+import { yieldFor } from '../../../../shared/modes/island/queries.ts';
 import { showWinner } from '../../game/dialogs/winner.js';
 
 /** Ficha de ayuda que corresponde a lo que pasa ahora. */

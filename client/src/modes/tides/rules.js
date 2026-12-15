@@ -1,7 +1,7 @@
 // Reglas y tabla de costes de Mareas y Corsarios.
 
 import { h, icon, bagChips, dialog } from '../../ui/index.js';
-import { BUILD, ORDER_POINTS, BOARD_TARGET, HEAVY } from '../../../../shared/modes/tides/constants.js';
+import { BUILD, ORDER_POINTS, BOARD_TARGET, HEAVY } from '../../../../shared/modes/tides/constants.ts';
 import { EFFECT } from './text.js';
 
 export function showTidesRules(target = 15) {

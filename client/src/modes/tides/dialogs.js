@@ -1,6 +1,6 @@
 // Diálogos del mar: elegir qué encargo entregar y a qué corsario abordar.
 import { h, bagChips } from '../../ui/index.js';
-import { BOARD_TARGET } from '../../../../shared/modes/tides/constants.js';
+import { BOARD_TARGET } from '../../../../shared/modes/tides/constants.ts';
 
 export function chooseDelivery(game, l) {
   if (l.length === 1) { game.do({ type: 'deliver', port: l[0].port }); return; }

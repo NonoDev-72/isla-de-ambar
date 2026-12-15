@@ -1,7 +1,7 @@
 // Contadores + y − por recurso, para descartar o proponer tratos.
 import { h, chip } from '../../ui/index.js';
-import { RES_NAME } from '../../../../shared/core/resources.js';
-import { total } from '../../../../shared/core/resources.js';
+import { RES_NAME } from '../../../../shared/core/resources.ts';
+import { total } from '../../../../shared/core/resources.ts';
 
 export function steppers(game, bag, max, redraw, cap = Infinity) {
   const step = (r, d) => { bag[r] += d; redraw(); };

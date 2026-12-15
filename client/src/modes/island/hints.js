@@ -1,9 +1,9 @@
 // Pistas de la isla: qué jugada propone el bot y cómo se explica.
-import { RES_NAME } from '../../../../shared/core/resources.js';
+import { RES_NAME } from '../../../../shared/core/resources.ts';
 import { list } from '../../ui/index.js';
-import { getBoard, PIPS } from '../../../../shared/modes/island/board.js';
-import { CARDS, produces } from '../../../../shared/modes/island/constants.js';
-import { bankRate } from '../../../../shared/modes/island/queries.js';
+import { getBoard, PIPS } from '../../../../shared/modes/island/board.ts';
+import { CARDS, produces } from '../../../../shared/modes/island/constants.ts';
+import { bankRate } from '../../../../shared/modes/island/queries.ts';
 
 const low = r => RES_NAME[r].toLowerCase();
 

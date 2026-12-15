@@ -3,8 +3,8 @@
 import * as THREE from 'three';
 import * as A from '../assets3d/index.js';
 import { createShrine, amberVein } from '../assets3d/index.js';
-import { seeded } from '../../../shared/core/random.js';
-import { getBoard } from '../../../shared/modes/island/board.js';
+import { seeded } from '../../../shared/core/random.ts';
+import { getBoard } from '../../../shared/modes/island/board.ts';
 import { COLORS, RES_TILE } from './colors.js';
 import { ease } from './constants.js';
 import { harborBadge } from './sprites.js';
