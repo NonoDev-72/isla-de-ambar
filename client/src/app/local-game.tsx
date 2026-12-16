@@ -45,7 +45,13 @@ export function playLocal({ seats, mode, target, state = null }: LocalOptions) {
     scene, colors: i => seats[i].color!, hotseat: people.length > 1,
     seatNote: i => seats[i].kind === 'bot' ? 'bot' : '',
     act: (p, a) => { try { ctx.table!.act(p, a); } catch (e) { if (!(e instanceof RuleError)) throw e; toast(e.message, 'bad'); ctx.game!.render(); } },
-    onExit: go.home,
+    onExit: () => openDialog('¿Salir de la partida?', close => <>
+      <p>Un bot seguirá por ti y no podrás volver a tu asiento.</p>
+      <div className="acts">
+        <button className="primary" onClick={() => { close(); go.home(); }}>Salir</button>
+        <button onClick={close}>Seguir jugando</button>
+      </div>
+    </>),
     onAgain: () => playLocal({ seats, mode: ctx.table!.state.mode, target: ctx.table!.state.target }),
   });
   nav.set({ name: 'game', game: ctx.game });
