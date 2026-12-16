@@ -30,15 +30,15 @@ export function Home() {
     </div>
     <LegalLinks />
     </div>
-    <p className="copy">© 2026 NonoDev-72 · <a href="/licencias" target="_blank" rel="noopener">Licencia MIT</a></p>
+    <p className="copy">© 2026 NonoDev-72 · <a href="/licencias">Licencia MIT</a></p>
   </>;
 }
 
 /** Enlaces al aviso legal, la privacidad y las licencias (los sirve el servidor). */
 export function LegalLinks() {
   return <nav className="legal" aria-label="Información legal">
-    <a href="/aviso-legal" target="_blank" rel="noopener">Aviso legal</a>
-    <a href="/privacidad" target="_blank" rel="noopener">Privacidad</a>
-    <a href="/licencias" target="_blank" rel="noopener">Licencias</a>
+    <a href="/aviso-legal">Aviso legal</a>
+    <a href="/privacidad">Privacidad</a>
+    <a href="/licencias">Licencias</a>
   </nav>;
 }
