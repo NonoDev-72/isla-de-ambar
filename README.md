@@ -106,6 +106,15 @@ El juego sirve tres páginas, enlazadas desde la pantalla de inicio: `/aviso-leg
 
 El juego no usa cookies ni analítica, y las fuentes se sirven desde el propio servidor. Lo que guarda en el navegador (`localStorage`/`sessionStorage`) es solo lo necesario para funcionar, así que no hace falta banner de cookies. Si algún día añades anuncios, donaciones, analítica o recursos de otros dominios, habrá que revisar el aviso legal y la privacidad.
 
+## Contribuidores
+
+Gracias a quienes han aportado código al juego:
+
+- **Juan Antonio** ([@NonoDev-72](https://github.com/NonoDev-72)): autor del proyecto.
+- **David Aguilera** ([@DavidAguileraDev](https://github.com/DavidAguileraDev)): opción para salir de la partida en modo local ([#14](https://github.com/NonoDev-72/isla-de-ambar/pull/14)).
+
+¿Quieres aparecer aquí? Mira [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licencia
 
 [MIT](LICENSE). Puedes usar, modificar y compartir el juego libremente.
