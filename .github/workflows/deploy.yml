@@ -1,0 +1,41 @@
+name: Deploy
+
+# Despliega en Dokploy cada vez que entra algo en main (p. ej. al aceptar una PR).
+# GitHub Actions se une a la tailnet con Tailscale y llama a la API de Dokploy,
+# así el panel no tiene que estar expuesto a internet.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Si se aceptan dos PRs seguidas, no lanza dos despliegues a la vez.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Conectar a Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Lanzar despliegue en Dokploy
+        env:
+          DOKPLOY_URL: ${{ secrets.DOKPLOY_URL }}
+          DOKPLOY_TOKEN: ${{ secrets.DOKPLOY_TOKEN }}
+          DOKPLOY_APP_ID: ${{ secrets.DOKPLOY_APP_ID }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 60 \
+            -X POST "${DOKPLOY_URL%/}/api/application.deploy" \
+            -H "x-api-key: ${DOKPLOY_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg id "$DOKPLOY_APP_ID" '{applicationId: $id}')"
