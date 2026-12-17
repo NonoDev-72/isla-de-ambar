@@ -23,6 +23,10 @@ Hace falta Node 22.18 o superior: ejecuta los archivos `.ts` directamente, sin c
 3. En **Domains** añade tu dominio con puerto del contenedor `8787` y HTTPS con Let's Encrypt. Los WebSockets (`/ws`) funcionan sin configuración extra.
 4. Pulsa **Deploy**.
 
+### Despliegue automático
+
+Cada push a `main` (por ejemplo, al aceptar una PR) lanza `.github/workflows/deploy.yml`: GitHub Actions entra en la tailnet con Tailscale y pide el despliegue a la API de Dokploy, así el panel no se expone a internet. También se puede lanzar a mano desde la pestaña **Actions**. Necesita estos secretos en el repositorio: `TS_OAUTH_CLIENT_ID`, `TS_OAUTH_SECRET` (OAuth client de Tailscale con el tag `tag:ci`), `DOKPLOY_URL` (`http://IP-TAILSCALE:3000`), `DOKPLOY_TOKEN` y `DOKPLOY_APP_ID`. Desactiva **Auto Deploy** en Dokploy para no desplegar dos veces.
+
 No necesita volúmenes ni base de datos. Usa **una sola réplica**: las salas viven en la memoria del proceso, y cada despliegue las reinicia.
 
 ## Modos
